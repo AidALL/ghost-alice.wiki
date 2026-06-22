@@ -8,9 +8,8 @@
 - [0. Prerequisites](#0-prerequisites)
 - [1. Open A Terminal](#1-open-a-terminal)
 - [2. First Install](#2-first-install)
-  - [Git Bash, macOS, or Linux](#git-bash-macos-or-linux)
-  - [PowerShell On Windows](#powershell-on-windows)
-  - [Command Prompt On Windows](#command-prompt-on-windows)
+  - [macOS, Linux, WSL, or Git Bash](#macos-linux-wsl-or-git-bash)
+  - [Windows Command Prompt or PowerShell](#windows-command-prompt-or-powershell)
 - [3. Optional Visibility Profile](#3-optional-visibility-profile)
 - [4. Check Installation](#4-check-installation)
 - [5. Update Skills](#5-update-skills)
@@ -46,19 +45,17 @@ Gemini CLI는 제거된 legacy target이며 현재 새 설치 경로의 일부�
 
 | OS | Terminal |
 | --- | --- |
-| Windows | Git과 함께 설치되는 Git Bash 또는 PowerShell |
+| Windows | Command Prompt 또는 PowerShell |
 | macOS | Terminal.app |
 | Linux | 기본 terminal |
 
-Windows에서는 Git Bash를 권장한다. Start menu에서 "Git Bash"를 검색한다.
-
-terminal이 익숙하지 않다면 KIST AIX Strategy Office가 배포한 [Terminal Playground](https://terminal-playground.netlify.app/)도 도움이 된다. Windows PowerShell과 Mac Terminal 기본 명령을 가볍게 연습할 수 있다.
+terminal이 익숙하지 않다면 KIST AIX Strategy Office가 배포한 [Terminal Playground](https://terminal-playground.netlify.app/)도 도움이 된다. 기본 terminal 명령을 가볍게 연습할 수 있다.
 
 ## 2. First Install
 
 아래 명령을 한 줄씩 복사해 실행한다.
 
-### Git Bash, macOS, or Linux
+### macOS, Linux, WSL, or Git Bash
 
 ```bash
 # 1. Clone the repo after moving to the desired location
@@ -70,28 +67,22 @@ cd ghost-alice
 bash install.sh
 ```
 
-### PowerShell On Windows
-
-```powershell
-# 1. Clone the repo
-cd ~\Desktop
-git clone https://github.com/AidALL/ghost-alice.git
-
-# 2. Install skills
-cd ghost-alice
-.\install.ps1
-```
-
-### Command Prompt On Windows
+### Windows Command Prompt or PowerShell
 
 ```cmd
-REM 1. Clone the repo
+REM 1. Clone the repo after moving to the desired location
 cd %USERPROFILE%\Desktop
 git clone https://github.com/AidALL/ghost-alice.git
 
-REM 2. Install skills
+REM 2. Install skills for every detected AI CLI
 cd ghost-alice
-install.cmd
+.\install.cmd
+```
+
+official autopilot addon까지 함께 설치하려면 다음을 사용한다.
+
+```cmd
+.\install.cmd --addon autopilot
 ```
 
 설치가 성공하면 installer가 완료 메시지를 출력한다.
@@ -106,29 +97,21 @@ message surface만 바꾼다. hooks, strict logs, Work-Impact Projection은 계�
 bash install.sh --visibility dynamic
 ```
 
-```powershell
-.\install.ps1 -Visibility dynamic
-```
-
 ```cmd
-install.cmd -Visibility dynamic
+.\install.cmd --visibility dynamic
 ```
 
 `strict`, `dynamic`, `minimal` 중 하나를 사용한다. 이전 spelling인
-`--agent-visibility`와 `-AgentVisibility`도 compatibility alias로 계속 동작하지만
-새 command는 `--visibility`와 `-Visibility`를 사용한다.
+`--agent-visibility`도 compatibility alias로 계속 동작하지만 새 command는 `--visibility`를 사용한다.
 
 ## 4. Check Installation
 
 ```bash
-# Git Bash, macOS, or Linux
 bash install.sh --status
+```
 
-# PowerShell
-.\install.ps1 -Status
-
-# Command Prompt
-install.cmd -Status
+```cmd
+.\install.cmd --status
 ```
 
 skill 이름 옆에 `●` 또는 `+` marker가 나타나면 설치된 상태다.
@@ -151,25 +134,21 @@ skill body만 바뀐 경우 다음만으로 충분할 수 있다.
 - Codex 사용자: Codex는 copy 설치를 사용하므로 `git pull --ff-only` 이후 installer를 다시 실행한다.
 
 ```bash
-# Claude Code on Git Bash, macOS, or Linux
 bash install.sh --platform claude
 
-# Codex on Git Bash, macOS, or Linux
 bash install.sh --platform codex
 
 # Check installation status
 bash install.sh --status
 ```
 
-```powershell
-# Claude Code on PowerShell
-.\install.ps1 -Platform claude
+```cmd
+.\install.cmd --platform claude
 
-# Codex on PowerShell
-.\install.ps1 -Platform codex
+.\install.cmd --platform codex
 
-# Check installation status
-.\install.ps1 -Status
+REM Check installation status
+.\install.cmd --status
 ```
 
 installer를 다시 실행한 뒤 status 결과가 `overall: ok`인지 확인한다. Claude Code가 stale managed hooks를 보고하면 같은 platform에 대해 installer를 다시 실행한다. pending-merge 경고가 남아 있으면 agent에게 미해결 merge review를 요청한 뒤 status를 다시 확인한다.
@@ -181,18 +160,11 @@ installer를 다시 실행한 뒤 status 결과가 `overall: ok`인지 확인한
 ### Full Removal
 
 ```bash
-# Git Bash, macOS, or Linux
 bash install.sh --uninstall
 ```
 
-```powershell
-# PowerShell
-.\install.ps1 -Uninstall
-```
-
 ```cmd
-REM Command Prompt
-install.cmd -Uninstall
+.\install.cmd --uninstall
 ```
 
 ### Remove Only Selected Skills
@@ -203,8 +175,8 @@ install.cmd -Uninstall
 bash install.sh --uninstall hwpx
 ```
 
-```powershell
-.\install.ps1 -Uninstall -Skills hwpx
+```cmd
+.\install.cmd --uninstall hwpx
 ```
 
 ### Contract-End Or Team-Exit Cleanup
@@ -227,7 +199,7 @@ Claude Code가 설치되어 있지 않다. 공식 install guide를 따른 뒤 �
 
 ### Skills Do Not Appear In Claude Code After Installation
 
-terminal에서 `bash install.sh --status`를 실행한다. `○` marker가 있으면 해당 skill은 설치되지 않은 상태이므로 `bash install.sh`를 다시 실행한다.
+terminal에서 `bash install.sh --status` 또는 `.\install.cmd --status`를 실행한다. `○` marker가 있으면 해당 skill은 설치되지 않은 상태이므로 installer를 다시 실행한다.
 
 ### `git pull` Fails
 
@@ -246,8 +218,8 @@ git diff --name-only --diff-filter=U
 
 | Task | Command | Where | Frequency |
 | --- | --- | --- | --- |
-| 첫 설치 | `git clone` + `install.sh` | Terminal | 1회 |
-| 설치 확인 | `install.sh --status` | Terminal | 필요할 때 |
+| 첫 설치 | `git clone` + `bash install.sh` / `.\install.cmd` | Terminal | 1회 |
+| 설치 확인 | `bash install.sh --status` / `.\install.cmd --status` | Terminal | 필요할 때 |
 | 업데이트 | `git pull --ff-only` | Terminal | 필요할 때마다 |
-| 전체 제거 | `install.sh --uninstall` | Terminal | 필요할 때 |
-| contract 종료 정리 | `install.sh --uninstall` | Terminal | contract 종료 또는 팀 이탈 시 |
+| 전체 제거 | `bash install.sh --uninstall` / `.\install.cmd --uninstall` | Terminal | 필요할 때 |
+| contract 종료 정리 | `bash install.sh --uninstall` / `.\install.cmd --uninstall` | Terminal | contract 종료 또는 팀 이탈 시 |

@@ -12,7 +12,7 @@ Ghost-ALICE OS starts from the floor of work quality. It is an agent governance 
 | --- | --- |
 | [Team onboarding](team-onboarding) | Install, update, removal, offboarding, and terminal command references |
 | [Install troubleshooting](install-troubleshooting) | `git pull` identity errors, merge conflicts, local checkout reset, and installer rerun flow |
-| [Windows installation tips](windows-install-tips) | PowerShell 7, Windows Terminal, administrator terminals, and encoding cautions |
+| [Windows installation tips](windows-install-tips) | Native wrapper commands, Windows path handling, administrator terminals, and encoding cautions |
 | [Addon authoring](addon-authoring) | Third-party addon manifest format and install behavior |
 
 ## Design Philosophy

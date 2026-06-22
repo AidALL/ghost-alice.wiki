@@ -8,9 +8,8 @@ This guide is for teammates who have just created a GitHub account. Copy the ter
 - [0. Prerequisites](#0-prerequisites)
 - [1. Open a Terminal](#1-open-a-terminal)
 - [2. First Install](#2-first-install)
-  - [Git Bash, macOS, or Linux](#git-bash-macos-or-linux)
-  - [PowerShell on Windows](#powershell-on-windows)
-  - [Command Prompt on Windows](#command-prompt-on-windows)
+  - [macOS, Linux, WSL, or Git Bash](#macos-linux-wsl-or-git-bash)
+  - [Windows Command Prompt or PowerShell](#windows-command-prompt-or-powershell)
 - [3. Optional Visibility Profile](#3-optional-visibility-profile)
 - [4. Check Installation](#4-check-installation)
 - [5. Update Skills](#5-update-skills)
@@ -48,19 +47,17 @@ Gemini CLI is a removed legacy target and is no longer part of the new install p
 
 | OS | Terminal |
 |---|---|
-| Windows | Git Bash, which is installed with Git, or PowerShell |
+| Windows | Command Prompt or PowerShell |
 | macOS | Terminal.app |
 | Linux | The default terminal |
 
-Git Bash is recommended on Windows. Search for "Git Bash" in the Start menu.
-
-If terminals are unfamiliar, the [Terminal Playground](https://terminal-playground.netlify.app/) distributed by the KIST AIX Strategy Office can also help. It provides a light hands-on reference for basic commands in Windows PowerShell and Mac Terminal.
+If terminals are unfamiliar, the [Terminal Playground](https://terminal-playground.netlify.app/) distributed by the KIST AIX Strategy Office can also help. It provides a light hands-on reference for basic terminal commands.
 
 ## 2. First Install
 
 Copy and run the commands below one line at a time.
 
-### Git Bash, macOS, or Linux
+### macOS, Linux, WSL, or Git Bash
 
 ```bash
 # 1. Clone the repo after moving to the desired location
@@ -72,28 +69,22 @@ cd ghost-alice
 bash install.sh
 ```
 
-### PowerShell on Windows
-
-```powershell
-# 1. Clone the repo
-cd ~\Desktop
-git clone https://github.com/AidALL/ghost-alice.git
-
-# 2. Install skills
-cd ghost-alice
-.\install.ps1
-```
-
-### Command Prompt on Windows
+### Windows Command Prompt or PowerShell
 
 ```cmd
-REM 1. Clone the repo
+REM 1. Clone the repo after moving to the desired location
 cd %USERPROFILE%\Desktop
 git clone https://github.com/AidALL/ghost-alice.git
 
-REM 2. Install skills
+REM 2. Install skills for every detected AI CLI
 cd ghost-alice
-install.cmd
+.\install.cmd
+```
+
+To include the official autopilot addon during install:
+
+```cmd
+.\install.cmd --addon autopilot
 ```
 
 The installer prints a completion message when installation succeeds.
@@ -108,29 +99,20 @@ Projection still run.
 bash install.sh --visibility dynamic
 ```
 
-```powershell
-.\install.ps1 -Visibility dynamic
-```
-
 ```cmd
-install.cmd -Visibility dynamic
+.\install.cmd --visibility dynamic
 ```
 
-Use `strict`, `dynamic`, or `minimal`. The old `--agent-visibility` and
-`-AgentVisibility` spellings still work as compatibility aliases, but new
-commands should use `--visibility` and `-Visibility`.
+Use `strict`, `dynamic`, or `minimal`. The old `--agent-visibility` spelling still works as a compatibility alias, but new commands should use `--visibility`.
 
 ## 4. Check Installation
 
 ```bash
-# Git Bash, macOS, or Linux
 bash install.sh --status
+```
 
-# PowerShell
-.\install.ps1 -Status
-
-# Command Prompt
-install.cmd -Status
+```cmd
+.\install.cmd --status
 ```
 
 The skill is installed when a `●` or `+` marker appears next to its name.
@@ -153,25 +135,21 @@ If only the skill body changed, this step is enough.
 - Codex users: Codex uses copy installation, so rerun the installer after `git pull --ff-only`.
 
 ```bash
-# Claude Code on Git Bash, macOS, or Linux
 bash install.sh --platform claude
 
-# Codex on Git Bash, macOS, or Linux
 bash install.sh --platform codex
 
 # Check installation status
 bash install.sh --status
 ```
 
-```powershell
-# Claude Code on PowerShell
-.\install.ps1 -Platform claude
+```cmd
+.\install.cmd --platform claude
 
-# Codex on PowerShell
-.\install.ps1 -Platform codex
+.\install.cmd --platform codex
 
-# Check installation status
-.\install.ps1 -Status
+REM Check installation status
+.\install.cmd --status
 ```
 
 After rerunning the installer, confirm that the status result is `overall: ok`. If Claude Code reports stale managed hooks, rerun the installer for the same platform. If a pending-merge warning remains, ask an agent to review the unresolved merge and then check status again.
@@ -183,18 +161,11 @@ Normal removal deletes only locally installed Ghost-ALICE OS items. It does not 
 ### Full Removal
 
 ```bash
-# Git Bash, macOS, or Linux
 bash install.sh --uninstall
 ```
 
-```powershell
-# PowerShell
-.\install.ps1 -Uninstall
-```
-
 ```cmd
-REM Command Prompt
-install.cmd -Uninstall
+.\install.cmd --uninstall
 ```
 
 ### Remove Only Selected Skills
@@ -205,8 +176,8 @@ Pass the skill name to remove only that skill.
 bash install.sh --uninstall hwpx
 ```
 
-```powershell
-.\install.ps1 -Uninstall -Skills hwpx
+```cmd
+.\install.cmd --uninstall hwpx
 ```
 
 ### Contract-End or Team-Exit Cleanup
@@ -229,7 +200,7 @@ Claude Code is not installed. Follow the official install guide, then open a new
 
 ### Skills do not appear in Claude Code after installation
 
-Run `bash install.sh --status` in the terminal. If a `○` marker appears, that skill is not installed, so rerun `bash install.sh`.
+Run `bash install.sh --status` or `.\install.cmd --status` in the terminal. If a `○` marker appears, that skill is not installed, so rerun the installer.
 
 ### `git pull` fails
 
@@ -250,8 +221,8 @@ Yes. The agent can run `git pull --ff-only` and reinstall when needed. Running `
 
 | Task | Command | Where | Frequency |
 |---|---|---|---|
-| First install | `git clone` + `install.sh` | Terminal | Once |
-| Check installation | `install.sh --status` | Terminal | As needed |
+| First install | `git clone` + `bash install.sh` / `.\install.cmd` | Terminal | Once |
+| Check installation | `bash install.sh --status` / `.\install.cmd --status` | Terminal | As needed |
 | Update | `git pull --ff-only` | Terminal | Whenever needed |
-| Full removal | `install.sh --uninstall` | Terminal | As needed |
-| Contract-end cleanup | `install.sh --uninstall` | Terminal | At contract end or team exit |
+| Full removal | `bash install.sh --uninstall` / `.\install.cmd --uninstall` | Terminal | As needed |
+| Contract-end cleanup | `bash install.sh --uninstall` / `.\install.cmd --uninstall` | Terminal | At contract end or team exit |

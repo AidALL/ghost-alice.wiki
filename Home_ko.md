@@ -12,7 +12,7 @@ Ghost-ALICE OS는 work quality floor에서 출발한다. unfamiliar tasks, compl
 | --- | --- |
 | [Team onboarding](team-onboarding_ko) | install, update, removal, offboarding, terminal command references |
 | [Install troubleshooting](install-troubleshooting_ko) | `git pull` identity errors, merge conflicts, local checkout reset, installer rerun flow |
-| [Windows installation tips](windows-install-tips_ko) | PowerShell 7, Windows Terminal, administrator terminals, encoding cautions |
+| [Windows installation tips](windows-install-tips_ko) | native wrapper command, Windows path handling, administrator terminals, encoding cautions |
 | [Addon authoring](addon-authoring_ko) | third-party addon manifest format과 install behavior |
 
 ## Design Philosophy

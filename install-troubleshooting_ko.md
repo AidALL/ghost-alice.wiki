@@ -33,7 +33,7 @@
 - `## main...origin/main [ahead N, behind M]`
 - `git status --short`에 `UU` 또는 `AA`가 보임
 
-이 상태에서는 `install.ps1`, `install.sh`, `install.cmd`를 반복 실행하지 않는다. Git 상태를 깨끗하게 정리한 뒤 installer를 다시 실행한다.
+이 상태에서는 installer를 반복 실행하지 않는다. Git 상태를 깨끗하게 정리한 뒤 installer를 다시 실행한다.
 
 일반적인 macOS/Linux 소스 업데이트에서는 raw `git pull`보다 안전한 installer 경로를 우선한다.
 
@@ -56,7 +56,7 @@ bootstrap updater는 오래된 local installer가 아니라 새로 fetch한 remo
 
 `Committer identity unknown`은 Git이 merge commit을 만들 author identity를 모른다는 뜻이다. 사용자 본인의 account 값으로 한 번 설정한다.
 
-```powershell
+```bash
 git config --global user.email "you@example.com"
 git config --global user.name "your-name"
 ```
@@ -65,7 +65,7 @@ conflict가 이미 시작된 상태라면 identity 설정 직후 `git pull`을 �
 
 ### 2. Inspect Current State
 
-```powershell
+```bash
 git status --short --branch
 git diff --name-only --diff-filter=U
 ```
@@ -78,13 +78,13 @@ deployment clone, installer 전용 clone, 개인 편집이 없는 checkout처럼
 
 `git status --short`에 이미 `UU` 또는 `AA`가 있으면 먼저 merge를 abort한다.
 
-```powershell
+```bash
 git merge --abort
 ```
 
 그 다음 upstream을 다시 fetch하고 local checkout을 public `main`에 맞춘다.
 
-```powershell
+```bash
 git fetch origin
 git reset --hard origin/main
 git clean -nd
@@ -125,7 +125,7 @@ git stash pop stash@{0}
 
 manual backup path:
 
-```powershell
+```bash
 git status --short --branch
 git branch backup/before-update-YYYYMMDD-HHMM
 git diff > ghost-alice-local.diff
@@ -136,15 +136,7 @@ git diff --staged > ghost-alice-local-staged.diff
 
 ### 5. Run The Installer After Git Is Clean
 
-Windows PowerShell:
-
-```powershell
-.\install.ps1
-.\install.ps1 -Doctor
-.\install.ps1 -Status
-```
-
-macOS / Linux / WSL / Git Bash:
+bash-first installer path를 사용한다.
 
 ```bash
 bash install.sh
