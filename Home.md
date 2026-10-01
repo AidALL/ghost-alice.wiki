@@ -6,6 +6,18 @@ This wiki stores Ghost-ALICE OS design documents and user guides. The main repos
 
 Ghost-ALICE OS starts from the floor of work quality. It is an agent governance operating layer that keeps work from falling below the acceptable floor during unfamiliar tasks, complex verification, and context shifts.
 
+## Core + Autopilot 0.4.1
+
+From the cloned Core repository, install Core and Autopilot together with automatic agent-platform detection:
+
+```bash
+bash install.sh --addon autopilot
+```
+
+Use the [detailed installation guide](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md) for cloning, OS-native commands and platform selection. Autopilot's technical minimum remains Core 0.4.0. It selects the exact current-session run and preserves explicit run authority. Installation does not approve a run.
+
+Ghost-ALICE preserves approved work across status questions and corrections, respects explicit pauses, and connects each completion claim to the work actually verified. Codex uses a short managed bootstrap: a complete supplied project contract takes precedence; otherwise the managed `ghost-alice-governance.md` supplies the full contract before actionable work.
+
 ## Start Here
 
 | Document | Contents |

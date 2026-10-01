@@ -68,11 +68,14 @@ Common follow-up commands use the same long-flag surface.
 .\install.cmd --uninstall
 ```
 
-For source updates, use the safe updater first.
+For upgrades, update Core source first, then reinstall Core and Autopilot together. `--update-source` alone does not update the addon package.
 
 ```cmd
 cd %USERPROFILE%\ghost-alice
 .\install.cmd --update-source
+.\install.cmd --addon autopilot
+.\install.cmd --doctor
+.\install.cmd --status
 ```
 
 If Git reports a conflict, stop and read [Install troubleshooting](install-troubleshooting) before running the installer again.

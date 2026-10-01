@@ -2,9 +2,21 @@
 
 언어: [🇺🇸 English](Home) | 🇰🇷 한국어
 
-이 Wiki는 Ghost-ALICE OS 설계 문서와 사용자 안내를 보관한다. runtime execution의 normative SSOT는 main repository의 `README.md`, `AGENTS.md`, `skill-catalog/session-gates.json`, `docs/policies/`, `official-docs/derived/`에 있다.
+이 Wiki는 Ghost-ALICE OS 설계 문서와 사용자 안내를 보관합니다. runtime execution의 normative SSOT는 main repository의 `README.md`, `AGENTS.md`, `skill-catalog/session-gates.json`, `docs/policies/`, `official-docs/derived/`에 있습니다.
 
-Ghost-ALICE OS는 work quality floor에서 출발한다. unfamiliar tasks, complex verification, context shifts 중 작업이 acceptable floor 아래로 떨어지지 않게 하는 agent governance operating layer다.
+Ghost-ALICE OS는 work quality floor에서 출발합니다. unfamiliar tasks, complex verification, context shifts 중 작업이 acceptable floor 아래로 떨어지지 않게 하는 agent governance operating layer입니다.
+
+## Core + Autopilot 0.4.1
+
+복제한 Core 저장소에서 다음 명령을 실행하시면 에이전트 플랫폼을 자동으로 감지하여 Core와 Autopilot을 함께 설치합니다.
+
+```bash
+bash install.sh --addon autopilot
+```
+
+복제 절차, 운영체제별 명령과 플랫폼 선택은 [상세 설치 안내](https://github.com/AidALL/ghost-alice/blob/main/docs/ko/getting-started/installation.md)를 확인해 주세요. Autopilot의 기술적 최소 Core 버전은 0.4.0입니다. 정확한 현재 세션의 실행을 선택하고 명시적인 실행 권한을 보존합니다. 설치 자체가 실행을 승인하지는 않습니다.
+
+Ghost-ALICE는 상태 질문과 교정 중에도 승인된 작업을 이어가며 명시적인 일시정지를 존중하고 완료 보고를 실제 검증한 작업과 연결합니다. Codex의 짧은 관리 부트스트랩은 완전하게 제공된 프로젝트 계약을 먼저 사용하며, 그렇지 않으면 실제 작업 전에 관리되는 `ghost-alice-governance.md`에서 전체 계약을 읽습니다.
 
 ## Start Here
 

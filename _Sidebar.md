@@ -4,6 +4,8 @@
 
 ## 🇺🇸 English
 
+- [Installation guide](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md)
+- [Official addons](https://github.com/AidALL/ghost-alice/blob/main/docs/reference/official-addons.md)
 - [Team onboarding](team-onboarding)
 - [Install troubleshooting](install-troubleshooting)
 - [Windows installation tips](windows-install-tips)
@@ -15,6 +17,8 @@
 
 ## 🇰🇷 한국어
 
+- [설치 안내](https://github.com/AidALL/ghost-alice/blob/main/docs/ko/getting-started/installation.md)
+- [공식 애드온](https://github.com/AidALL/ghost-alice/blob/main/docs/ko/reference/official-addons.md)
 - [팀 온보딩](team-onboarding_ko)
 - [설치 문제 해결](install-troubleshooting_ko)
 - [Windows 설치 팁](windows-install-tips_ko)

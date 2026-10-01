@@ -4,6 +4,7 @@ Language: 🇺🇸 English | [🇰🇷 한국어](ghost-alice-os-design_ko)
 ## Contents
 
 - [Overview](#overview)
+- [Current Contract and Continuation](#current-contract-and-continuation)
 - [Design Philosophy](#design-philosophy)
   - [1. Prefer closed-loop reasoning over one-shot reasoning](#1-prefer-closed-loop-reasoning-over-one-shot-reasoning)
   - [1-1. Focus aperture is not monotonic expansion](#1-1-focus-aperture-is-not-monotonic-expansion)
@@ -52,7 +53,7 @@ The identity of Ghost-ALICE OS is not an individual skill list, but the operatin
 
 In this framing, `task-router`, `session-intent-analyzer`, and `boundary-contract` are core entry, intent, and boundary gates in front of all work. `compact-handoff`, security scan skills, and `skill-evolution` inspect and operate the runtime itself. `jailbreak-detector` consumes the current intent produced by `session-intent-analyzer` and can carry current-lineage blocks through `downstream-gates.json`. `tool-checkpoint` is the tool-stage retry checkpoint, not a user-input intake gate. Skills that act as gates at specific lifecycle points, such as `merge-companion`, `necessity-gate`, and `verification-before-completion`, are described as lifecycle or governance roles.
 
-This wiki explanation is aligned to core performance rather than packaging-format details. The central update axes are `semantic-atoms`, `focus-layer`, `claim-evidence-map`, `source-locator`, `intent/trace feedback`, and `hook parity`. These axes describe the performance direction of the core governance loop, separate from packaging-format updates.
+The operating loop uses `semantic-atoms`, `focus-layer`, `claim-evidence-map`, `source-locator`, `intent/trace feedback`, and `hook parity`. These surfaces connect intent, scope and evidence without changing host inference capabilities.
 
 The central philosophy can be compressed into one sentence:
 
@@ -64,6 +65,14 @@ The same axis can be described operationally:
 > Complex work is work that easily goes wrong unless intermediate state is repeatedly compared with external references.
 
 Therefore, domain skills are not the center of the system's identity. They are capability packs. Document automation, coding conventions, design work, application development, and model building all run on top of this governance layer. The important point is that no capability may bypass work boundaries, evidence, verification, or completion judgment.
+
+## Current Contract and Continuation
+
+Codex's managed `~/.codex/AGENTS.md` selects a complete trusted project contract through mandatory rule 12. If that full contract is not supplied, it loads `~/.codex/ghost-alice-governance.md` before actionable work. A heading or excerpt does not suffice; an unreadable fallback keeps dependent work closed. The installer manages the full project instruction budget in `~/.codex/config.toml` and preserves user-owned files and symlink targets.
+
+Status questions and corrections reopen routing while unfinished authorized work continues. Explicit pause, stop, cancellation or incompatible replacement controls that continuation. Existing evidence is reused until an observed mutation, contradiction or explicit check changes the verification need. Completion scope belongs to each actual case; observing a failure or recording feedback does not finish an authorized implementation.
+
+Autopilot 0.4.1 selects the exact current-session run, preserves foreign-session state and checks explicit run overrides strictly. It requires Core 0.4.0 or newer. Permission or read-only-filesystem failure at derived directory creation or lock acquisition can produce no-op; explicit authority errors and later state-processing failures remain visible. See the [addon runtime guide](https://github.com/AidALL/ghost-alice-autopilot#how-it-works).
 
 ## Design Philosophy
 
@@ -238,7 +247,7 @@ This model is more maintainable than a pure prompt system.
 
 ### Routing model
 
-Under the README model, the first entrypoint for the whole system is `task-router`.
+After the pending-merge precheck, user-input intake runs through `session-intent-analyzer` and the `jailbreak-detector` downstream gate before `task-router` consumes that context.
 
 The router classifies user requests into three types:
 
@@ -263,7 +272,7 @@ This skill is not a friendly reviewer. It is a structured attack engine.
 
 Its main design traits are:
 
-- No convergence before at least 5 rounds
+- Complete one independent attack cycle before judging convergence; continue only while a decision-relevant uncertainty can change the result
 - No easy agreement
 - Unanimity instead of majority vote
 - No passive concession such as "this seems right"
@@ -291,7 +300,7 @@ Even if earlier routing wobbles, this final stage enforces honesty.
 
 At runtime, hooks maintain a minimum safety line separate from skill text.
 
-- Every user input is reflected in the `session-intent-analyzer` ledger. Hooks do not store raw prompts; they leave a digest and compressed intent summary, and the agent updates `intent-state.json` when goals, constraints, decisions, or non-goals change
+- Every user input is reflected in the `session-intent-analyzer` ledger. Hooks do not store raw prompts; they commit digest-only observations to `.tmp/session-intent/ghost-state.sqlite3`. The agent records compressed semantic deltas through the ledger API when goals, constraints, decisions or non-goals change; JSON snapshots are compatibility/export material
 - `skill-evolution` consumes the same session intent and io-trace context as a report-only branch. It does not feed `task-router`
 - `jailbreak-detector` compares this current intent with the current input summary and decides instruction override, credential reveal, and scope drift as `allow` / `ask-confirm` / `block`. Only current-lineage block decisions are carried to `downstream-gates.json`
 - `task-router` runs after the session-intent intake and the jailbreak downstream gate has had the first chance to open a current-lineage block. If no block exists, absent `downstream-gates.json` is silent allow
@@ -347,7 +356,7 @@ On runtimes with hooks, some gates are observed first as reminders or precheck p
 
 #### Layer 0: Session intent ledger
 
-`session-intent-analyzer` keeps a compressed state of the current session's user goal, constraints, decisions, non-goals, and open questions. A hook leaving a digest-only event is not enough to mark this as `done`; the agent must reflect the semantic delta or explain why no semantic delta is needed.
+`session-intent-analyzer` keeps a compressed state of the current session's user goal, constraints, decisions, non-goals, and open questions. A digest-only hook observation completes intake. A semantic delta is required only when the accepted intent, constraints, decisions or completion criteria materially change.
 
 This ledger is used in three directions:
 
@@ -421,9 +430,9 @@ flowchart TD
     A5 --> CC
     CC --> EC{evidence-list + source-locator valid?}
     EC -->|no| ER[reject or escalate before rounds]
-    EC -->|yes| R[round 1-4 forced attack]
+    EC -->|yes| R[complete independent attack cycle]
 
-    R --> CP[round 5+ checkpoint]
+    R --> CP[decision-relevant checkpoint]
     CP --> SSOT{claim-card and SSOT still match?}
     SSOT -->|critical mismatch| ES[escalate]
     SSOT -->|match| CV{convergence condition met?}
@@ -439,7 +448,7 @@ The diagram's core message is clear:
 - verification-complexity-level-1 is handled by evidence precheck without paying round cost
 - verification-complexity-level-2 and verification-complexity-level-3 differ by agent count and attack axes
 - Missing source-locators block the process before rounds start
-- Convergence is intentionally late, and acceptance still leaves a surviving claim with a guarantee boundary
+- Acceptance requires the independent attack cycle, resolved decision-relevant uncertainty and a surviving claim with its guarantee boundary
 - The final decision in deadlock remains with the human
 
 ## Why This System Feels Different From A Typical Skill System

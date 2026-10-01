@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Language: 🇺🇸 English | [🇰🇷 한국어](install-troubleshooting_ko)
+Language: English | [Korean](install-troubleshooting_ko)
 
 This document is a fast recovery playbook for cases where a user cannot pull the latest repository docs while installing or updating Ghost-ALICE. The same content is also published to the GitHub Wiki page `install-troubleshooting` so users blocked from updating the repo can still read it.
 
@@ -29,13 +29,13 @@ If any of the following appears, the installer is not the first problem. The loc
 - `CONFLICT (add/add)`
 - `Automatic merge failed; fix conflicts and then commit the result.`
 - `error: Your local changes to the following files would be overwritten by merge`
-- localized equivalent of `error: Your local changes to the following files would be overwritten by merge`
+- `error: your local changes to the following files would be overwritten by merge` (the same error shown by a Korean-locale Git installation)
 - `## main...origin/main [ahead N, behind M]`
 - `git status --short` shows `UU` or `AA`
 
 Do not keep rerunning the installer in this state. Clean up the Git state first, then rerun the installer.
 
-For normal macOS/Linux source updates, prefer the safe installer path instead of raw `git pull`:
+For normal source updates, prefer the safe installer path instead of raw `git pull`:
 
 ```bash
 cd ~/ghost-alice
@@ -43,6 +43,8 @@ bash install.sh --update-source
 ```
 
 This command saves source-local tracked and untracked changes in `git stash`, fast-forwards the checkout, and leaves the stash for explicit review.
+
+On Windows, use `.\install.cmd` for the same installer path. If PowerShell shows `cannot be loaded because running scripts is disabled`, the wrapper invokes PowerShell with `-NoProfile -ExecutionPolicy Bypass` and does not change the user or machine execution policy.
 
 If raw `git pull` is already blocked before the checkout can receive `--update-source`, use the bootstrap one-command update:
 
@@ -136,19 +138,19 @@ Then share `git status --short --branch`, the conflict file list, and both diff 
 
 ### 5. Run the Installer After Git Is Clean
 
-Use the bash-first installer path:
+After source recovery, reinstall Core and Autopilot together. `--update-source` alone refreshes Core source; the addon is fetched by the paired installation command. On Windows, use `.\install.cmd --addon autopilot`, then `--doctor` and `--status`:
 
 ```bash
-bash install.sh
+bash install.sh --addon autopilot
 bash install.sh --doctor
 bash install.sh --status
 ```
 
-If `Doctor` or `Status` reports a pending merge warning, the installer created a protective backup during install. Open a fresh Claude or Codex session and ask it to review backed-up changes so the merge-companion flow can decide what to keep.
+If `Doctor` or `Status` reports a pending merge warning, the installer created a protective backup during install. Open a fresh Claude/Codex session and ask it to review backed-up changes so the merge-companion flow can decide what to keep.
 
 ### 6. Operating Principles
 
-- Update commands should use `git pull --ff-only` by default.
+- Update commands should use the safe installer updater by default; the updater itself fast-forwards after saving source-local changes.
 - If `git pull` creates a merge conflict, the installer cannot resolve that conflict for the user.
 - A blocked-user guide is not enough when it exists only inside the repo. Keep the same recovery playbook somewhere readable without pulling, such as the Wiki or release notes.
 - Do not run the installer while `UU` or `AA` remains in Git status.

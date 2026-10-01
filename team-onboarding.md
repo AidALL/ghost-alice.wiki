@@ -3,13 +3,16 @@
 Language: 🇺🇸 English | [🇰🇷 한국어](team-onboarding_ko)
 
 This guide is for teammates who have just created a GitHub account. Copy the terminal commands into your shell to install, update, or remove Ghost-ALICE OS.
+
+Recommended product pair: Core 0.4.1 and Autopilot 0.4.1; the addon requires Core 0.4.0 or newer. From a cloned Core checkout, `bash install.sh --addon autopilot` installs both with automatic agent-platform detection. Windows users can find Command Prompt clone instructions and native wrapper usage in the [installation guide](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md).
+
 ## Contents
 
 - [0. Prerequisites](#0-prerequisites)
 - [1. Open a Terminal](#1-open-a-terminal)
 - [2. First Install](#2-first-install)
   - [macOS, Linux, WSL, or Git Bash](#macos-linux-wsl-or-git-bash)
-  - [Windows Command Prompt or PowerShell](#windows-command-prompt-or-powershell)
+  - [Windows Command Prompt](#windows-command-prompt)
 - [3. Optional Visibility Profile](#3-optional-visibility-profile)
 - [4. Check Installation](#4-check-installation)
 - [5. Update Skills](#5-update-skills)
@@ -41,7 +44,7 @@ The items below must be installed on the PC. Install any missing item first.
 | Codex (optional) | `codex --version` | Skip it if unused. Install it with `npm i -g @openai/codex` when needed |
 | GitHub account and repo access | Open `github.com/AidALL/ghost-alice` in a browser and confirm it is not a 404 | Ask the team admin for an org invite |
 
-Gemini CLI is a removed legacy target and is no longer part of the new install path. New installation guidance focuses on Claude Code and Codex. Ask the maintainer before cleaning up an existing Gemini environment.
+Current onboarding targets are Claude Code and Codex. Existing installations outside those targets require a separate maintainer-reviewed cleanup scope.
 
 ## 1. Open a Terminal
 
@@ -66,10 +69,10 @@ git clone https://github.com/AidALL/ghost-alice.git
 
 # 2. Install skills for every detected AI CLI
 cd ghost-alice
-bash install.sh
+bash install.sh --addon autopilot
 ```
 
-### Windows Command Prompt or PowerShell
+### Windows Command Prompt
 
 ```cmd
 REM 1. Clone the repo after moving to the desired location
@@ -78,12 +81,6 @@ git clone https://github.com/AidALL/ghost-alice.git
 
 REM 2. Install skills for every detected AI CLI
 cd ghost-alice
-.\install.cmd
-```
-
-To include the official autopilot addon during install:
-
-```cmd
 .\install.cmd --addon autopilot
 ```
 
@@ -91,7 +88,7 @@ The installer prints a completion message when installation succeeds.
 
 ## 3. Optional Visibility Profile
 
-The default visibility profile is `strict`. It changes only the governance
+The default visibility profile is `dynamic`. It changes only the governance
 message surface shown to the user. Hooks, strict logs, and Work-Impact
 Projection still run.
 
@@ -119,40 +116,29 @@ The skill is installed when a `●` or `+` marker appears next to its name.
 
 ## 5. Update Skills
 
-When skills are updated, each local checkout and installed skill copy must be synchronized. First update the repository.
+Update the Core source first, then reinstall Core and Autopilot together. `--update-source` does not update the addon package. If source update reports a conflict, use [Install troubleshooting](install-troubleshooting) before reinstalling.
 
 ```bash
 cd ~/Desktop/ghost-alice
-git pull --ff-only
-```
-
-If `git pull --ff-only` stops or shows a conflict, do not rerun the installer repeatedly. Read [Install troubleshooting](install-troubleshooting) first.
-
-If only the skill body changed, this step is enough.
-
-- Claude Code users: skills are symlinked, so `git pull --ff-only` reflects body changes.
-- If the installer, hooks, `_shared`, bootstrap, or skill execution policy changed: rerun the installer for the platform you use.
-- Codex users: Codex uses copy installation, so rerun the installer after `git pull --ff-only`.
-
-```bash
-bash install.sh --platform claude
-
-bash install.sh --platform codex
-
-# Check installation status
+bash install.sh --update-source
+bash install.sh --addon autopilot
+bash install.sh --doctor
 bash install.sh --status
 ```
 
+Windows Command Prompt:
+
 ```cmd
-.\install.cmd --platform claude
-
-.\install.cmd --platform codex
-
-REM Check installation status
+cd %USERPROFILE%\Desktop\ghost-alice
+.\install.cmd --update-source
+.\install.cmd --addon autopilot
+.\install.cmd --doctor
 .\install.cmd --status
 ```
 
-After rerunning the installer, confirm that the status result is `overall: ok`. If Claude Code reports stale managed hooks, rerun the installer for the same platform. If a pending-merge warning remains, ask an agent to review the unresolved merge and then check status again.
+- The paired reinstall fetches the addon and refreshes managed hooks, shared utilities and bootstrap files.
+- Core-only platform commands omit `--addon autopilot`; use them only when you intend to update Core separately. The [installation guide](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#install-one-platform) shows explicit platform selection.
+- Confirm `overall: ok`. Review any pending merge through `merge-companion` before treating protected local edits as resolved.
 
 ## 6. Removal
 
@@ -173,16 +159,16 @@ bash install.sh --uninstall
 Pass the skill name to remove only that skill.
 
 ```bash
-bash install.sh --uninstall hwpx
+bash install.sh --platform codex --uninstall task-router
 ```
 
 ```cmd
-.\install.cmd --uninstall hwpx
+.\install.cmd --platform codex --uninstall task-router
 ```
 
 ### Contract-End or Team-Exit Cleanup
 
-Dedicated offboarding flags were removed from the public installer surface. For a contract end, account reclaim, or team exit, run the normal full uninstall for the local Ghost-ALICE install and handle repository access or account removal through the team administrator. If broader device cleanup is needed, ask the maintainer before deleting local files outside the Ghost-ALICE install footprint.
+For a contract end, account reclaim, or team exit, run the normal full uninstall for the local Ghost-ALICE install and handle repository access or account removal through the team administrator. If broader device cleanup is needed, ask the maintainer before deleting local files outside the Ghost-ALICE install footprint.
 
 ## 7. FAQ
 
@@ -213,7 +199,7 @@ git diff --name-only --diff-filter=U
 
 ### Can I type "update skills" inside a Claude Code session?
 
-Yes. The agent can run `git pull --ff-only` and reinstall when needed. Running `git pull --ff-only` directly in the terminal is usually faster.
+Yes. The agent can run the safe source updater and reinstall Core plus Autopilot within your authorized scope. The [installation guide](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md) provides the commands.
 
 ---
 
@@ -221,8 +207,8 @@ Yes. The agent can run `git pull --ff-only` and reinstall when needed. Running `
 
 | Task | Command | Where | Frequency |
 |---|---|---|---|
-| First install | `git clone` + `bash install.sh` / `.\install.cmd` | Terminal | Once |
+| First install | `git clone` + `bash install.sh --addon autopilot` / `.\install.cmd --addon autopilot` | Terminal | Once |
 | Check installation | `bash install.sh --status` / `.\install.cmd --status` | Terminal | As needed |
-| Update | `git pull --ff-only` | Terminal | Whenever needed |
+| Update | `--update-source`, then `--addon autopilot` | Terminal | Whenever needed |
 | Full removal | `bash install.sh --uninstall` / `.\install.cmd --uninstall` | Terminal | As needed |
 | Contract-end cleanup | `bash install.sh --uninstall` / `.\install.cmd --uninstall` | Terminal | At contract end or team exit |
