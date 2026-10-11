@@ -1,124 +1,60 @@
-# Operating Model: Closed-Loop Reasoning
+# Verification and Evidence
 
-Language: 🇺🇸 English | [🇰🇷 한국어](operating-model-closed-loop-reasoning_ko)
+Language: English | [한국어](operating-model-closed-loop-reasoning_ko)
 
-Closed-loop reasoning is the default way Ghost-ALICE OS handles complex work. The agent does not reason once and stop. It compares the current state against references, identifies mismatch, and rewinds when needed.
+The current-session assistant compares a provisional result with a relevant reference to decide whether to adopt that result, correct affected work, or retain an unresolved criterion. This comparison is part of producing the requested result, not only a final report-format check. The [design principles](design-philosophy-floor-not-ceiling) show the comparison and feedback loop; [focus and recovery](operating-model-fallback-and-escalation) explains how the assistant selects its investigation scope.
 
-The core claims are simple.
+## Result, reference and judgment
 
-- Complex work is not one-shot reasoning; it is closed-loop reasoning.
-- Verification is not post-processing; it is how the work proceeds.
-- Verification strength should match verification burden.
-## Contents
+| Element | Meaning and responsibility |
+| --- | --- |
+| Provisional result | The assistant's claim, artifact, source-to-target mapping, plan, or combined output under review. |
+| Reference | The original source, requested criterion, agreed constraint, relevant specification, or actual observation against which that result is judged. The assistant identifies its location and relevance. |
+| Comparison | The assistant checks whether the reference supports the result's actual meaning and scope and considers contrary evidence. |
+| Decision | The assistant identifies what the comparison supports, contradicts, or leaves unresolved and chooses the next authorized action. |
 
-- [Six-Step Loop](#six-step-loop)
-- [State](#state)
-- [Reference](#reference)
-- [Mismatch](#mismatch)
-- [Complexity Levels](#complexity-levels)
-- [Relation To Skill Routing](#relation-to-skill-routing)
-- [Practical Reading](#practical-reading)
-- [Related Documents](#related-documents)
+The reference and result are distinct. A matching identifier, hash, schema, or recorded verdict can establish an identity or recording fact; it cannot establish that a source supports a claim's meaning. Core code authenticates the review's bindings. The assistant following Core verification instructions remains responsible for the semantic judgment.
 
+Contrary evidence can show that the assistant selected the wrong reference, mapped a source to the wrong target, or misinterpreted a criterion. The assistant corrects that selection, mapping, or interpretation and retains the original evidence. It does not alter source content or weaken the user's constraints to make its result pass. A change to a user-owned requirement requires the user's decision.
 
-## Six-Step Loop
+The model generating the current conversation’s response performs two distinct semantic judgments in order.
 
-Closed-loop reasoning repeats this flow.
-
-1. Create a provisional state.
-2. Bring out the reference.
-3. Compare the state and the reference.
-4. Identify mismatch.
-5. Repair the state or escalate to a human.
-6. Repeat until the stop condition is reached.
-
-The important point is that mismatch must change the work. Explaining it away does not close the loop.
-
-## State
-
-State is the provisional artifact being examined.
-
-Examples include:
-
-- current draft
-- current claim
-- current code
-- current task plan
-- current source-target mapping
-- current install or update state
-
-State is not finished work. It is a hypothesis until it has been checked against references.
-
-## Reference
-
-Reference is what the state is checked against.
-
-Common references include:
-
-- schema
-- SSOT
-- evidence
-- source locator
-- user constraint
-- target format
-- platform contract
-
-Without a reference, verification becomes a feeling. Ghost-ALICE OS tries to connect claims to references.
-
-## Mismatch
-
-Mismatch is disagreement between state and reference.
-
-Common forms include:
-
-- logical inconsistency
-- insufficient evidence
-- schema violation
-- overclaim
-- source-target mapping error
-- implementation/spec mismatch
-- a formally valid result with the wrong meaning
-
-Mismatch is a failure signal, but it is also evidence that the loop is working. The important response is to move focus up or down and repair the work.
-
-## Complexity Levels
-
-Ghost-ALICE OS does not force the same loop strength on every task.
-
-| Level | Nature | Loop Strength |
+| Stage | Input | Judgment and output |
 | --- | --- | --- |
-| task-complexity-level-1 | Obvious or low-recovery-cost work | One lightweight check |
-| task-complexity-level-2 | Work needing source choice, form mapping, or external evidence | Checkpoint-based comparison |
-| task-complexity-level-3 | Work involving claims, numbers, policy, research, implementation, and documentation | The loop is the work itself |
+| 1 · Claim evidence judgment | Individual claims and original sources | Judge whether each claim is supported, contradicted or unresolved; retain the individual judgments. |
+| 2 · Whole-response judgment | Stage 1 judgments, user objective and constraints, and the complete draft | Judge overall fit, omissions, conflicts and remaining requirements. Correct individual claims do not establish that the complete answer fulfills the objective. |
 
-More tool calls do not automatically mean task-complexity-level-3. Conversely, a short copy task can be task-complexity-level-2 if source selection and target mapping matter.
+For an answer that requires a recorded review, the model identifies the draft's claims and original sources and performs both judgments against the exact inputs returned through host tools. Core stores the claim judgment list and whole-response judgment together. Source-backed explanations retain both judgments without creating completion criteria, a completion block, a new verification time or Ghost-ALICE Autopilot publication. A supported answer may accurately describe incomplete work; its unresolved criteria stay unmet.
 
-## Relation To Skill Routing
+The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md#2-send-the-answer-and-original-sources-to-core) names the actors, inputs and returns. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/references/autopilot-publication.md#prepare-and-record-the-response-review) defines executable calls and recording recovery.
 
-The `calls` graph should be static and sparse. Repeated verification, re-reading, and mismatch-based repair do not all belong in the static graph.
+## Simple and complex work
 
-Instead, Ghost-ALICE OS uses this structure.
+Verification burden depends on source selection, source-to-target mapping, constraints, dependencies, uncertainty and recovery cost. Request length, tool count and the selected focus layer do not determine it alone.
 
-- `task-router` identifies work meaning and candidate skills.
-- `boundary-contract` locks allowed and prohibited surfaces.
-- Each work unit is compared against references.
-- Completion claims close through a `claim-evidence-map`.
+| Burden | Procedure followed by the current-session assistant |
+| --- | --- |
+| Level 1: a direct comparison is clear and recovery cost is low | Compare the result with the applicable reference. A sufficient observation may settle the judgment without a separate repeated check. |
+| Level 2: judgment depends on source selection, mapping, constraints or dependencies | Identify the unresolved comparisons and plan bounded checks whose outcomes can change the relevant decisions. |
+| Level 3: several interdependent claims or demanding evidence judgments determine the result | Decompose the required comparisons, use independent review when it addresses an identified uncertainty, and assess the combined result as well as its parts. Continue only while a justified next check remains. |
 
-This separation keeps the skill graph readable while allowing runtime verification to be as strong as the work requires.
+These levels adjust the work required for a judgment; they do not prescribe a fixed number of tools, reviewers or repetitions. At any level the assistant can widen or narrow its focus when evidence changes the investigation target.
 
-## Practical Reading
+## Another check, completion, or an unresolved result
 
-From a user's point of view, closed-loop reasoning looks like this.
+Before an additional check, the assistant identifies the uncertainty, the observation that can distinguish the relevant alternatives, and how attainable outcomes would change the next action or criterion judgment. If no such outcome is identifiable, the assistant does not add that check. This decision does not claim that every possible check has been exhausted. Applicable mandatory checks remain required; an unavailable required observation leaves its criterion unresolved.
 
-- The agent fixes scope before execution.
-- The agent re-checks files or evidence in the middle of work.
-- The agent asks for evidence before claiming completion.
-- Even a small edit can be reconsidered if it conflicts with the larger document or contract.
+The assistant reuses valid unchanged evidence with its original source and verification time. An actual relevant change, contrary observation, explicit recheck, or a materially broader claim reopens only affected evidence. Recording or formatting failure alone does not require repeating the underlying business operation.
 
-This behavior is not delay. It is the operating model for keeping the quality floor intact.
+| State | Consequence |
+| --- | --- |
+| Evidence supports the required criteria, including the combined result | The assistant may report that requested result as fulfilled. |
+| A criterion is unsupported and a justified authorized action is available | The assistant retains the supported results and performs the affected work or check. |
+| An unresolved detail does not affect the objective or required dependencies | The assistant may retain that detail as unresolved or omit nonessential work. It does not invent a recovery task or mark an unmet requirement successful. |
+| No justified further check is identified, or a necessary prerequisite is unavailable | The assistant stops that checking branch and reports the remaining uncertainty. Stopping checks does not satisfy the unresolved criterion. |
+| A required decision belongs to the user and has not been supplied | The assistant asks for that decision and suspends only dependent work. |
 
-## Related Documents
+Independent authorized work may continue while a branch is unresolved. Ghost-ALICE Autopilot receives Core-reviewed results and the approved continuation plan; Ghost-ALICE Autopilot does not repeat the claim's semantic review or treat a successful recording as new completion evidence.
 
-- [Design Philosophy: Floor, Not Ceiling](design-philosophy-floor-not-ceiling)
-- [Operating Model: Fallback and Escalation](operating-model-fallback-and-escalation)
-- [Ghost-ALICE OS full design](ghost-alice-os-design_en)
+- [Evidence workflow](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md)
+- [Evidence reuse](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/references/verify-or-reuse.md)

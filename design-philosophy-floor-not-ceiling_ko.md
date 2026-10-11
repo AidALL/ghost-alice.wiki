@@ -1,84 +1,43 @@
-# 설계 철학: Floor, Not Ceiling
+# 설계 원칙
 
-언어: [🇺🇸 English](design-philosophy-floor-not-ceiling) | 🇰🇷 한국어
+Language: [English](design-philosophy-floor-not-ceiling) | 한국어
 
-Ghost-ALICE OS는 최상위 작업자의 능력 상한을 끌어올리기 위한 도구가 아닙니다. 낯선 코드베이스, 긴 문서, 복잡한 검증, 세션 컨텍스트 손실 같은 조건에서도 에이전트 작업 품질이 일정 수준 아래로 떨어지지 않게 만드는 floor system입니다.
+Ghost-ALICE는 사용자의 실제 목적을 유지하고, 결과를 원본 근거와 대조하며, 불일치를 수정하여 어시스턴트의 작업을 일관되게 더 신뢰할 수 있도록 만드는 것을 목표로 합니다. 품질의 하한선은 설계 목표이며 모든 모델과 작업에서 실증적으로 보장된 최소 품질은 아닙니다. 절차 수행, 인증된 기록 또는 개별 검사의 통과만으로 사용자가 요청한 결과가 옳다고 판단할 수는 없습니다.
 
-이 관점은 시스템 전체의 설계 결정을 설명합니다. 어떤 규칙은 능숙한 작업자에게는 느리게 느껴질 수 있습니다. 그러나 그 friction은 목적이 아니라 비용입니다. 보상은 novice 상태의 에이전트가 scope drift, 섣부른 완료 주장, 근거 없는 새 작업 생성, 검증 생략으로 빠지는 일을 줄이는 데 있습니다.
-## Contents
+현재 세션 어시스턴트는 네이티브 대화에서 응답하는 모델입니다. 어시스턴트는 잠정 작업 계획을 구성하고, 승인된 행동을 수행하고, 결과를 대조 기준에 따라 판단하며, 대조 결과가 수정 이유를 제공하면 영향받은 작업을 바꿉니다. 어시스턴트는 자신이 선택한 절차가 사용자 목적을 방해하면 그 절차를 변경할 수 있습니다. 게이트 수, 반복 횟수, 긴 프롬프트 자체는 목표가 아닙니다.
 
-- [핵심 prior](#핵심-prior)
-- [Verification Burden](#verification-burden)
-- [Governance As Attachment](#governance-as-attachment)
-- [Documentation Hygiene](#documentation-hygiene)
-- [Tradeoff](#tradeoff)
-- [관련 문서](#관련-문서)
+## 대조와 피드백
 
+다음 그림에서 사용자·호스트로 표시한 상자 외의 판단은 모두 현재 대화의 모델이 수행합니다. 화살표는 그 판단에 쓰이는 결과·근거나 선택 조건입니다. 실제 검토 파일 전달·저장은 [아키텍처](ghost-alice-os-design_ko)의 호스트 도구 경로를 따릅니다. 그림 자체가 판단의 정확성을 인증하지는 않습니다.
 
-## 핵심 prior
+```mermaid
+flowchart TB
+    U["사용자: 목적·제약·권한"] -->|필요한 결과와 허용된 행동| P["모델: 작업과 관련 대조 기준 선택"]
+    P -->|승인 범위의 도구 요청| H["호스트: 허용된 도구 실행"]
+    H -->|실제 관찰과 원본 출처| A["모델: 결과로 답변 원고 작성"]
+    A -->|원고의 주장과 출처 내용| C["첫 판단: 각 주장과<br/>원본 근거 비교"]
+    C -->|주장별 판정·출처·이유| CW["둘째 판단: 답변 전체와<br/>사용자 목적·제약 비교"]
+    U -->|목적과 제약| CW
+    CW -->|모순·누락·지원 결과| M{"불일치가 필수 결과나<br/>의존 관계에 영향을 줍니까?"}
+    M -->|예| R["영향받은 수정을 선택할 만큼 원인 조사"]
+    R -->|필요하고 승인된 행동이 가능함| P
+    R -->|정당한 행동이 없거나 선행 조건 없음| N["지원 결과를 보존하고<br/>미해결 요구 보고"]
+    M -->|아니요; 비필수 미해결 사항 보존| S{"전체 결과를 포함한 모든 필수 조건을<br/>적극적인 근거가 뒷받침합니까?"}
+    S -->|예| D["근거가 뒷받침하는 결과 보고"]
+    S -->|아니요| N
+    N -->|독립적인 승인 작업이 가능함| P
+    D -->|관련 사용자 피드백 또는 근거 변화| P
+```
 
-에이전트는 root가 아닙니다. 에이전트는 작업을 제안하고 실행할 수 있지만, 검증되지 않은 실행 권한, 완료 주장, 범위 확장, 새 작업 생성으로 바로 점프해서는 안 됩니다.
+불일치는 판단할 관찰을 알려줄 뿐 원인의 위치를 입증하거나 복구를 요구하지는 않습니다. 목적과 필수 의존 관계에 영향이 없으면 어시스턴트는 해당 사항을 미해결로 남기거나 비필수 작업을 제외할 수 있습니다. 수정이 필요하면 의존 관계나 전제로 판단 범위를 넓히고 원인을 조사한 뒤 영향받은 행동으로 범위를 좁힐 수 있습니다. 영향받은 작업을 바꾸기 위해 완료한 모든 단계를 다시 시작할 필요는 없습니다. 어시스턴트는 영향받지 않은 유효한 결과, 원본 출처와 원래 검증 시각을 보존합니다.
 
-이 prior에서 다음 원칙이 나옵니다.
+관찰된 불일치가 없다는 사실만으로 완료를 입증할 수는 없습니다. 어시스턴트는 부분 결과를 합친 전체 결과의 조건을 포함하여 필수 조건을 뒷받침하는 근거를 확보해야 합니다. 전체 작업이 미해결 상태여도 올바른 부분 결과는 계속 활용할 수 있습니다.
 
-- 작업은 먼저 의미 단위로 나눕니다.
-- 각 단위는 source, target, schema, user constraint와 대조합니다.
-- mismatch가 나오면 앞으로 밀어붙이지 않고 되감습니다.
-- 새 작업이나 새 검증 cycle은 필요성부터 검증합니다.
-- 완료 주장은 fresh evidence와 연결될 때만 허용합니다.
+## 서로 독립적인 두 판단
 
-## Verification Burden
+어시스턴트는 무엇을 살펴볼지와 그 판단에 어느 정도의 검증이 필요한지를 각각 선택합니다. [판단 범위와 복구](operating-model-fallback-and-escalation_ko)는 micro·meso·macro·meta와 범위 사이의 이동을 정의합니다. [검증과 증거](operating-model-closed-loop-reasoning_ko)는 대조, 단순·복잡 작업, 다음 검사 수행 여부의 판단을 정의합니다. 판단 범위를 넓힌다고 검사 수가 자동으로 늘지는 않으며, 좁은 범위의 주장에도 까다로운 검증이 필요할 수 있습니다.
 
-복잡도는 tool count가 아니라 verification burden으로 판단합니다.
+Core 지시를 따르는 어시스턴트가 의미와 근거를 판단합니다. Core 코드는 제출된 기록과 연결 관계를 인증하며, 기록된 판단의 진실성을 보장하지는 않습니다. Ghost-ALICE Autopilot 지시를 따르는 어시스턴트는 Core 검토 결과를 바탕으로 추가 승인 작업을 판단합니다. Ghost-ALICE Autopilot 코드는 의미나 권한 판단을 반복하지 않고 Core 결과와 승인 계획을 사용합니다. 네이티브 호스트는 모델·도구·훅을 호출하고 도구 권한을 집행합니다. [시스템 아키텍처](ghost-alice-os-design_ko)는 이 책임을 구현에 대응시킵니다.
 
-표면상 단순해 보이는 작업도 다음 조건을 포함하면 복잡한 작업입니다.
-
-- 어떤 source를 선택해야 합니다.
-- source와 target 사이에 해석적 매핑이 있습니다.
-- schema, 양식, 정책, platform contract가 강한 제약을 겁니다.
-- claim, 수치, 외부 동작이 후속 결정을 좌우합니다.
-- 틀렸을 때 복구 비용이 큽니다.
-
-이 기준 때문에 Ghost-ALICE OS는 짧은 요청에도 boundary, source locator, completion evidence를 요구할 수 있습니다. 이는 과잉 절차가 아니라 틀렸을 때 비용이 큰 작업을 가볍게 취급하지 않기 위한 장치입니다.
-
-## Governance As Attachment
-
-검증은 마지막 QA 단계가 아닙니다. 검증은 작업 중간에 붙는 governance attachment입니다.
-
-예를 들어 `verification-before-completion`은 어떤 스킬의 정적 prerequisite가 아닙니다. 작업이 완료를 주장하려는 순간 붙는 런타임 게이트입니다. `necessity-gate` 역시 새 작업이 떠오르는 순간 붙습니다. 이런 관계를 모두 정적 `calls` 그래프에 넣으면 그래프가 과밀해지고 의미가 사라집니다.
-
-따라서 Ghost-ALICE OS는 정적 관계와 런타임 governance를 분리합니다.
-
-- `calls`는 정적이고 희소한 관계만 표현합니다.
-- 반복 재검토, mismatch 기반 수정, 완료 전 검증은 런타임 절차가 표현합니다.
-- 사용자는 결과보다 evidence map을 먼저 신뢰합니다.
-
-## Documentation Hygiene
-
-문서는 시스템의 일부입니다. 부정확한 문서, 너무 많은 역사 기록, 근거 없는 메타 설명은 에이전트 판단을 오염시킵니다.
-
-공개 문서의 원칙은 다음과 같습니다.
-
-- 완료 이력보다 현재 계약을 남깁니다.
-- deployment-specific workflow와 extension 내부명은 core 문서에서 분리합니다.
-- 긴 내부 분석은 public repo가 아니라 wiki, issue, private notes로 보냅니다.
-- 강조는 시각 장식보다 구조로 처리합니다.
-- 외부 문서는 원문 복사보다 링크와 짧은 citation으로 참조합니다.
-
-이 원칙 때문에 repository docs는 짧고 절차 중심이어야 합니다. 반대로 wiki는 설계 배경과 운영 철학을 설명하는 장소로 쓸 수 있습니다.
-
-## Tradeoff
-
-floor system은 즉흥성과 속도를 일부 희생합니다.
-
-- 단순한 작업에도 gate가 눈에 띌 수 있습니다.
-- 숙련자가 보기에는 확인 절차가 과해 보일 수 있습니다.
-- 런타임 surface가 플랫폼마다 다르면 규칙이 거칠게 보일 수 있습니다.
-
-그래도 이 비용은 의도된 비용입니다. Ghost-ALICE OS는 좋은 날의 에이전트가 더 멋진 결과를 내는 것보다, 나쁜 날의 에이전트가 최소 품질 아래로 떨어지지 않는 것을 더 중요하게 봅니다.
-
-## 관련 문서
-
-- [Ghost-ALICE OS 전체 설계](ghost-alice-os-design_ko)
-- [운영 모델: Closed-Loop Reasoning](operating-model-closed-loop-reasoning_ko)
-- [운영 모델: Fallback and Escalation](operating-model-fallback-and-escalation_ko)
+- [운영 모델](https://github.com/AidALL/ghost-alice/blob/main/AGENTS.md#operating-model)
+- [아키텍처](https://github.com/AidALL/ghost-alice/blob/main/architecture_ko.md)

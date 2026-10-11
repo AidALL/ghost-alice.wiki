@@ -1,137 +1,58 @@
-# Operating Model: Fallback and Escalation
+# Focus and Recovery
 
-Language: 🇺🇸 English | [🇰🇷 한국어](operating-model-fallback-and-escalation_ko)
+Language: English | [한국어](operating-model-fallback-and-escalation_ko)
 
-Fallback and Escalation applies closed-loop reasoning across different work sizes. The point is not simple retry. The point is to fall back to the layer where mismatch appeared, repair the work, and move forward again.
+The current-session assistant chooses the object of its next judgment from the user's objective, current results and contrary evidence. The four focus layers are alternative scopes of investigation. They are not four mandatory stages, a one-way escalation ladder, or four levels of verification intensity.
 
-Fallback is not defeat. It is correction before the next forward step.
-## Contents
+## Four focus layers
 
-- [Eight-Step Operating Loop](#eight-step-operating-loop)
-- [Focus Layers](#focus-layers)
-- [Micro](#micro)
-- [Meso](#meso)
-- [Macro](#macro)
-- [Meta](#meta)
-- [Escalation](#escalation)
-- [Practical Reading](#practical-reading)
-- [Related Documents](#related-documents)
-
-
-## Eight-Step Operating Loop
-
-Non-trivial work follows this flow.
-
-1. Semantic segmentation
-2. Provisional skill selection
-3. Starting point selection
-4. Subtask verification
-5. Combination
-6. Combined-output verification
-7. Work-necessity verification
-8. Repeat or stop
-
-The first skill match is a hypothesis, not a final decision. If the work stops matching references, segmentation, skill choice, combination, or the need for the work itself can be revised.
-
-## Focus Layers
-
-Ghost-ALICE OS uses four focus layers.
-
-| Layer | Verification Target | Fallback Authority |
+| Focus | Object of judgment | Example of a decision within existing authority |
 | --- | --- | --- |
-| micro | One tool call, edit, or check | Retry the call, change arguments, discard a small edit |
-| meso | One subtask output | Rewrite the subtask, adjust segmentation |
-| macro | Combined output | Rework subtasks, change combination, redesign structure |
-| meta | The need for the work itself | Drop the work, shrink scope, split into a separate task |
+| micro | An individual action, edit, result or field | Correct a wrong argument or a result that contradicts its source. |
+| meso | A subtask or source-to-target mapping | Revise a subtask's method or correct which source supports which target. |
+| macro | The combined result and its dependencies | Revise the division or integration of work when correct parts do not satisfy the overall objective. |
+| meta | The necessity of the work or a premise governing it | Remove an unnecessary discretionary check, question the assistant's assumed objective, or identify a user-owned decision. |
 
-Focus does not only expand from micro to meta. It narrows or widens depending on where mismatch appears.
+The assistant first judges whether an observed mismatch affects the objective or a necessary dependency. It need not investigate or recover a nonessential branch. When investigation is needed, the observed mismatch supplies a starting point, but does not establish where its cause lies. Evidence may justify widening the investigation to a dependency, shared assumption or task definition. Once the cause and affected targets are sufficiently identified for the next action, the assistant narrows its work to those targets. A scope change preserves valid unaffected results and does not grant additional authority.
 
-## Micro
+Meta review does not inherently require asking the user. The assistant can correct its own assumption, abandon unnecessary discretionary work, or revise its own implementation plan within existing authorization. The assistant asks the user when a necessary decision belongs to the user and has not been supplied. It does not silently discard an explicit requirement or change a user-owned constraint.
 
-The micro layer is the smallest unit: one file read, one small edit, one command execution.
+## Focus and verification burden
 
-The checks are direct.
+All choices below are made by the model in the current conversation. The diagram separates the investigation target from the evidence needed; its arrows are decision conditions or observations, not function calls. An actual correction is requested through host tools, and the returned result becomes the next comparison input. Evidence can widen or narrow the focus or identify another target at the same scope; visiting all four is unnecessary.
 
-- Did the command succeed?
-- Does the output format match expectations?
-- Was the correct file read?
-- Is the edit inside the boundary?
+```mermaid
+flowchart TB
+    I["Model reads the objective, actual results<br/>and contrary original evidence"] --> F{"What needs investigation now?"}
+    F -->|One action or result| MI["micro: individual result"]
+    F -->|Subtask or source-to-target match| ME["meso: subtask or mapping"]
+    F -->|Combined output or dependencies| MA["macro: integrated result"]
+    F -->|Necessity or governing assumption| MT["meta: work premise"]
+    MI --> B{"What evidence can settle<br/>the selected uncertainty?"}
+    ME --> B
+    MA --> B
+    MT --> B
+    B -->|A direct comparison is enough| L["Compare the result with its original reference"]
+    B -->|Several comparisons matter| H["Separate the uncertain claims, mappings<br/>or dependencies and compare their references"]
+    L -->|Findings and unresolved uncertainty| D{"Choose the next authorized action"}
+    H -->|Findings and unresolved uncertainty| D
+    D -->|Evidence identifies another investigation target| F
+    D -->|A needed authorized correction is justified| C["Request the affected correction through host tools;<br/>check only conditions that the change affects"]
+    C -->|Actual changed result and retained evidence| I
+    D -->|Required criteria have positive support| A["Retain the result and assess its role in the whole task"]
+    D -->|No effect on objective or required dependencies| O["Leave the detail unresolved or omit discretionary work"]
+    D -->|No useful next check or unavailable prerequisite| U["Report the unresolved branch;<br/>continue independent authorized work if available"]
+```
 
-Micro mismatch is usually cheap to repair. But a micro pass does not imply a macro pass.
+The assistant chooses each further check only when identifiable outcomes can change its next action or criterion judgment. A different focus label alone is not a reason for another check. [Verification and evidence](operating-model-closed-loop-reasoning) owns the comparison and checking procedure, including positive support, required observations and evidence reuse.
 
-## Meso
+## Correction, authority and stopping
 
-The meso layer checks one subtask, such as revising one document section, reviewing one install procedure, or cleaning one skill description.
+The assistant may reconsider an assistant-selected reference or interpretation when contrary evidence challenges it. The assistant preserves the original source and distinguishes an interpretation correction from a proposed change to the user's requirement. It does not rewrite evidence or requirements to remove a mismatch.
 
-This layer asks whether the subtask actually does its job.
+Stopping a check, fulfilling a task and waiting for a prerequisite are different outcomes. Repeated unchanged failure does not justify the same attempt again. If the assistant identifies no justified further check, it reports the unresolved criterion rather than claiming completion or claiming to have exhausted every possible check. If a necessary user-owned decision is missing, it asks for that decision. Other unavailable prerequisites or actual resource limits suspend only their dependent work; independent authorized work remains eligible. An explicit user stop governs the work the user stopped.
 
-- Does this subtask match the user's request?
-- Were the needed sources inspected?
-- Does the output satisfy schema or document contract?
-- Can the result combine with the next subtask?
+A wider investigation, registered task or returned continuation request does not itself execute that work. The [system architecture](ghost-alice-os-design_en) identifies the assistant, Core code, Ghost-ALICE Autopilot code and host responsible for the actual judgments, records and execution handoffs.
 
-When meso mismatch appears, the subtask can be rewritten or re-segmented.
-
-## Macro
-
-The macro layer checks the combined result.
-
-Each part can be locally correct while the whole is wrong. For example, individual documents may be clean, but README links may break. Individual patches may be correct, but the release message may become unclear.
-
-Macro verification asks:
-
-- Do the parts contradict each other?
-- Does the whole result match the original intent?
-- Is the public/private boundary preserved?
-- Are completion claims connected to evidence?
-
-Macro mismatch can require structural redesign.
-
-## Meta
-
-The meta layer verifies whether the work should exist.
-
-When new work, a new file, a new verification cycle, or a follow-up idea appears, the agent should not execute it immediately. The first question is:
-
-Is this work actually necessary?
-
-Necessity is judged by:
-
-- whether real problem evidence exists
-- whether delay increases regression risk
-- whether the recovery benefit outweighs the cost
-- whether the work fits the existing scope
-- whether the result belongs in public documentation
-
-Without this layer, agents easily create padding, speculative work, or manufactured follow-up.
-
-## Escalation
-
-Claims outside the agent's authority should move to a human.
-
-Common escalation candidates include:
-
-- legal, policy, or contract interpretation
-- numerical, performance, financial, or security claims
-- ambiguous public-release boundary decisions
-- decisions that may contain deployment-specific context
-- conflicting sources
-
-Escalation is not failure. It shows that the agent is not taking authority it does not have.
-
-## Practical Reading
-
-In practice, this model means:
-
-- A small success is not whole-result success.
-- Whole-result mismatch can send work back to a smaller unit.
-- A new idea is not work until necessity is verified.
-- Completion closes through an evidence map.
-
-Ghost-ALICE OS falls back in order to move forward. That is the meaning of fallback-forwarding.
-
-## Related Documents
-
-- [Design Philosophy: Floor, Not Ceiling](design-philosophy-floor-not-ceiling)
-- [Operating Model: Closed-Loop Reasoning](operating-model-closed-loop-reasoning)
-- [Ghost-ALICE OS full design](ghost-alice-os-design_en)
+- [Work boundary](https://github.com/AidALL/ghost-alice/blob/main/boundary-contract/SKILL.md)
+- [Repair limits](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/systematic-debugging/SKILL.md#incident-accounting-and-continuation)
