@@ -2,7 +2,7 @@
 
 Language: English | [한국어](Home_ko)
 
-Current version: Core `0.5.0` and Ghost-ALICE Autopilot `0.5.0`. Ghost-ALICE Autopilot requires Core `0.5.0` or later.
+Current version: Core `0.5.1` and Ghost-ALICE Autopilot `0.5.1`. Ghost-ALICE Autopilot requires Core `0.5.1` or later.
 
 Ghost-ALICE connects the user's objective, authorized work and original evidence. This wiki is a guide to the current source contracts; executable instructions and architecture are maintained with the code.
 

@@ -16,3 +16,7 @@ Language: [English](ghost-alice-os-design_en) | 한국어
 지원되는 답변이 미완료 작업을 정확히 설명할 수 있으며, 부분 근거가 전체 완료를 입증하지는 않습니다. 불일치의 위치가 원인을 입증하지 않으며 모델은 목적과 필수 의존 관계에 필요한 조사·수정만 선택합니다. 기록 오류는 변경 없는 업무를 다시 실행할 이유가 아닙니다.
 
 [소스 아키텍처](https://github.com/AidALL/ghost-alice/blob/main/architecture_ko.md)가 실행 그림·정확한 인터페이스·구현 참조를 담당합니다. [담당 검토 절차](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/references/autopilot-publication.md)는 호출·근거 재사용·기록 복구·전달을 정의합니다. [설계 원칙](design-philosophy-floor-not-ceiling_ko), [검증과 증거](operating-model-closed-loop-reasoning_ko), [판단 범위와 복구](operating-model-fallback-and-escalation_ko)는 모델의 추론을 설명합니다.
+
+Core는 진행 중인 호스트 턴 안에 새 질문이 들어온 경우에도 최신 사람 입력을 기준으로 네이티브 도구 호출을 연결합니다. 이전 도구 호출 때문에 새 질문을 도구 사용 요청으로 취급하지 않으며, 작성자나 접수 연결을 확인할 수 없으면 사용 불가 상태로 유지합니다. 등록된 출처 기반 설명은 현재 전체 응답의 검토 기록으로 인증합니다. 과거 주장 자동 일치는 원래 주장들이 응답 전체를 구성하는 경우에만 적용하며, 명시적 근거 보고는 계속 검증합니다. 검토 조회는 완료 제어 표식과 첫 필드 사이의 구분용 빈 줄만 허용하며, 저장된 원본 근거와 출처 다이제스트는 유지합니다.
+
+설치된 Core 가드와 Ghost-ALICE Autopilot 어댑터는 지정된 Core 런타임에서 원장과 관련 모듈을 함께 불러옵니다. 소스 체크아웃은 설치 입력이며, 설치 모듈이 없을 때 대신 실행하는 대상이 아닙니다.

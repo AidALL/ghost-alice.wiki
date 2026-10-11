@@ -1,1 +1,1 @@
-[Core 0.5.0 source](https://github.com/AidALL/ghost-alice) · [Architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md) · [아키텍처](https://github.com/AidALL/ghost-alice/blob/main/architecture_ko.md)
+[Core 0.5.1 source](https://github.com/AidALL/ghost-alice) · [Architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md) · [아키텍처](https://github.com/AidALL/ghost-alice/blob/main/architecture_ko.md)
