@@ -24,9 +24,11 @@ The model generating the current conversation’s response performs two distinct
 | 1 · Claim evidence judgment | Individual claims and original sources | Judge whether each claim is supported, contradicted or unresolved; retain the individual judgments. |
 | 2 · Whole-response judgment | Stage 1 judgments, user objective and constraints, and the complete draft | Judge overall fit, omissions, conflicts and remaining requirements. Correct individual claims do not establish that the complete answer fulfills the objective. |
 
-For an answer that requires a recorded review, the model identifies the draft's claims and original sources and performs both judgments against the exact inputs returned through host tools. Core stores the claim judgment list and whole-response judgment together. Source-backed explanations retain both judgments without creating completion criteria, a completion block, a new verification time or Ghost-ALICE Autopilot publication. A supported answer may accurately describe incomplete work; its unresolved criteria stay unmet.
+A model tends to rate its own output favorably, so the whole-response judgment compares the answer with criteria the user stated or approved, and the assistant does not count its own approval of the answer as evidence. When the assistant infers a required criterion, it reports that criterion as an assumption together with the result. When a result that is costly to reverse depends on a whole-result criterion whose only reference is the assistant's own reading, the assistant uses an independent review for that criterion.
 
-The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md#2-send-the-answer-and-original-sources-to-core) names the actors, inputs and returns. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/references/autopilot-publication.md#prepare-and-record-the-response-review) defines executable calls and recording recovery.
+For an answer that requires a recorded review, the model identifies the draft's claims and original sources and performs both judgments against the exact inputs returned through host tools. Core stores the claim judgment list and whole-response judgment together. Source-backed explanations retain both judgments without creating completion criteria, a completion block or a new verification time. A supported answer may accurately describe incomplete work; its unresolved criteria stay unmet.
+
+The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md#responsibilities-and-flow) names the actors, inputs and returns. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md#finalization-sequence) defines executable calls and recording recovery.
 
 ## Simple and complex work
 
@@ -42,7 +44,7 @@ These levels adjust the work required for a judgment; they do not prescribe a fi
 
 ## Another check, completion, or an unresolved result
 
-Before an additional check, the assistant identifies the uncertainty, the observation that can distinguish the relevant alternatives, and how attainable outcomes would change the next action or criterion judgment. If no such outcome is identifiable, the assistant does not add that check. This decision does not claim that every possible check has been exhausted. Applicable mandatory checks remain required; an unavailable required observation leaves its criterion unresolved.
+Before an additional check, the assistant identifies the uncertainty, the observation that can distinguish the relevant alternatives, and how attainable outcomes would change the next action or criterion judgment. If no such outcome is identifiable, the assistant does not add that check. Applicable mandatory checks remain required; an unavailable required observation leaves its criterion unresolved.
 
 The assistant reuses valid unchanged evidence with its original source and verification time. An actual relevant change, contrary observation, explicit recheck, or a materially broader claim reopens only affected evidence. Recording or formatting failure alone does not require repeating the underlying business operation.
 
@@ -54,7 +56,7 @@ The assistant reuses valid unchanged evidence with its original source and verif
 | No justified further check is identified, or a necessary prerequisite is unavailable | The assistant stops that checking branch and reports the remaining uncertainty. Stopping checks does not satisfy the unresolved criterion. |
 | A required decision belongs to the user and has not been supplied | The assistant asks for that decision and suspends only dependent work. |
 
-Independent authorized work may continue while a branch is unresolved. Ghost-ALICE Autopilot receives Core-reviewed results and the approved continuation plan; Ghost-ALICE Autopilot does not repeat the claim's semantic review or treat a successful recording as new completion evidence.
+Independent authorized work may continue while a branch is unresolved.
 
 - [Evidence workflow](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md)
 - [Evidence reuse](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/references/verify-or-reuse.md)
