@@ -1,6 +1,4 @@
-# Focus and Recovery
-
-Language: English | [한국어](operating-model-fallback-and-escalation_ko)
+언어: 🇺🇸 English | [🇰🇷 한국어](판단-범위와-복구)
 
 The current-session assistant chooses the object of its next judgment from the user's objective, current results and contrary evidence. The four focus layers are alternative scopes of investigation. They are not four mandatory stages, a one-way escalation ladder, or four levels of verification intensity.
 
@@ -48,7 +46,7 @@ flowchart TB
     U -->|Independent authorized work remains| I
 ```
 
-The assistant chooses each further check only when identifiable outcomes can change its next action or criterion judgment. A different focus label alone is not a reason for another check. [Verification and evidence](operating-model-closed-loop-reasoning) owns the comparison and checking procedure, including positive support, required observations and evidence reuse.
+The assistant chooses each further check only when identifiable outcomes can change its next action or criterion judgment. A different focus label alone is not a reason for another check. [Verification and evidence](Verification-and-Evidence) owns the comparison and checking procedure, including positive support, required observations and evidence reuse.
 
 ## Correction, authority and stopping
 
@@ -56,7 +54,11 @@ The assistant may reconsider an assistant-selected reference or interpretation w
 
 Stopping a check, fulfilling a task and waiting for a prerequisite are different outcomes. Repeated unchanged failure does not justify the same attempt again. If the assistant identifies no justified further check, it reports the unresolved criterion rather than claiming completion or claiming to have exhausted every possible check. If a necessary user-owned decision is missing, it asks for that decision. Other unavailable prerequisites or actual resource limits suspend only their dependent work; independent authorized work remains eligible. An explicit user stop governs the work the user stopped.
 
-A wider investigation or a registered work item does not itself execute that work. The [system architecture](ghost-alice-os-design_en) identifies the assistant, Core code and host responsible for the actual judgments, records and execution handoffs.
+A wider investigation or a registered work item does not itself execute that work. The [system architecture](Architecture) identifies the assistant, Core code and host responsible for the actual judgments, records and execution handoffs.
 
 - [Work boundary](https://github.com/AidALL/ghost-alice/blob/main/boundary-contract/SKILL.md)
 - [Repair limits](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/systematic-debugging/SKILL.md#incident-accounting-and-continuation)
+
+---
+
+[← Verification and Evidence](Verification-and-Evidence) · [Architecture →](Architecture)

@@ -1,8 +1,6 @@
-# Verification and Evidence
+언어: 🇺🇸 English | [🇰🇷 한국어](검증과-증거)
 
-Language: English | [한국어](operating-model-closed-loop-reasoning_ko)
-
-The current-session assistant compares a provisional result with a relevant reference to decide whether to adopt that result, correct affected work, or retain an unresolved criterion. This comparison is part of producing the requested result, not only a final report-format check. The [design principles](design-philosophy-floor-not-ceiling) show the comparison and feedback loop; [focus and recovery](operating-model-fallback-and-escalation) explains how the assistant selects its investigation scope.
+The current-session assistant compares a provisional result with a relevant reference to decide whether to adopt that result, correct affected work, or retain an unresolved criterion. This comparison is part of producing the requested result, not only a final report-format check. The [design principles](Design-Principles) show the comparison and feedback loop; [focus and recovery](Focus-and-Recovery) explains how the assistant selects its investigation scope.
 
 ## Result, reference and judgment
 
@@ -60,3 +58,7 @@ Independent authorized work may continue while a branch is unresolved.
 
 - [Evidence workflow](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md)
 - [Evidence reuse](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/references/verify-or-reuse.md)
+
+---
+
+[← Design Principles](Design-Principles) · [Focus and Recovery →](Focus-and-Recovery)

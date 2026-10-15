@@ -1,6 +1,4 @@
-# Ghost-ALICE Architecture
-
-Language: English | [한국어](ghost-alice-os-design_ko)
+언어: 🇺🇸 English | [🇰🇷 한국어](아키텍처)
 
 The user supplies the objective, constraints and permission. The model responding in the current conversation selects work and judges meaning. Core is an instruction and code package. The native host executes requested tools and registered hooks and returns results to the relevant conversation.
 
@@ -27,8 +25,12 @@ An explanation creates no new completion proof. Recording, host delivery and bus
 
 A supported answer can accurately describe unfinished work; partial evidence does not establish whole-task completion. A mismatch's location does not prove its cause, and the model selects investigation or correction only as needed for the objective and required dependencies. A recording error does not justify replaying unchanged business work.
 
-The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md) owns the runtime diagram, exact interfaces and implementation references. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md#finalization-sequence) defines calls, evidence reuse, recording recovery and delivery. [Design principles](design-philosophy-floor-not-ceiling), [verification and evidence](operating-model-closed-loop-reasoning), and [focus and recovery](operating-model-fallback-and-escalation) explain the model's reasoning.
+The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md) owns the runtime diagram, exact interfaces and implementation references. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md#finalization-sequence) defines calls, evidence reuse, recording recovery and delivery. [Design principles](Design-Principles), [verification and evidence](Verification-and-Evidence), and [focus and recovery](Focus-and-Recovery) explain the model's reasoning.
 
 Core binds native tool activity to the latest human input, including a new question inside an ongoing host turn. Earlier tool calls do not make that question a tool-using request; unresolved actor or intake binding stays unavailable. Registered source-backed explanations use their own complete-response review. Automatic retained-claim matching applies only when original retained claims cover the entire answer, and explicit evidence reports remain validated. Review lookup permits only blank separator lines between a completion control marker and its first field; stored original proof and source digests remain unchanged.
 
 The installed Core guard loads the ledger and related modules from the selected Core runtime deployment. The source checkout is an installation input, not a fallback for missing installed modules.
+
+---
+
+[← Focus and Recovery](Focus-and-Recovery) · [Addon Authoring →](Addon-Authoring)

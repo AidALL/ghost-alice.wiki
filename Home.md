@@ -1,18 +1,20 @@
-# Ghost-ALICE
+언어: 🇺🇸 English | [🇰🇷 한국어](홈)
 
-Language: English | [한국어](Home_ko)
+Ghost-ALICE connects the user's objective, authorized work and original evidence. This wiki explains the design of Core `0.5.1`. Executable instructions, installation and the runtime architecture are maintained with the code in the [source repository](https://github.com/AidALL/ghost-alice).
 
-Current version: Core `0.5.1` and Ghost-ALICE Autopilot `0.5.1`. Ghost-ALICE Autopilot requires Core `0.5.1` or later.
+## Read in order
 
-Ghost-ALICE connects the user's objective, authorized work and original evidence. This wiki is a guide to the current source contracts; executable instructions and architecture are maintained with the code.
+1. [Design Principles](Design-Principles): why the user's objective is the standard of judgment, and how comparison and feedback correct the work
+2. [Verification and Evidence](Verification-and-Evidence): how a result is compared with its reference, and what separates completion from an unresolved result
+3. [Focus and Recovery](Focus-and-Recovery): how the assistant chooses what to investigate next and corrects work within existing authority
+4. [Architecture](Architecture): who does what at each handoff, and what Core does at Stop
+5. [Addon Authoring](Addon-Authoring): how to package an addon for the Core installer
 
-| Topic | Current documentation |
-| --- | --- |
-| Install and update | [Installation](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md) |
-| Diagnose an installation | [Troubleshooting](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/troubleshooting.md) |
-| Remove an installation | [Uninstall](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/uninstall.md) |
-| Responsibilities and diagrams | [Architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md) |
-| Runtime gates | [Session gate matrix](https://github.com/AidALL/ghost-alice/blob/main/docs/policies/session-gate-matrix.md) |
-| Skills and addons | [Skills](https://github.com/AidALL/ghost-alice/blob/main/docs/reference/skills.md), [Addon authoring](addon-authoring) |
+## Install and operate
 
-[Design principles](design-philosophy-floor-not-ceiling) · [Verification](operating-model-closed-loop-reasoning) · [Repair and authority](operating-model-fallback-and-escalation)
+- [Installation and updates](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md)
+- [Troubleshooting](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/troubleshooting.md)
+- [Platform entrypoints, including Windows install.cmd](https://github.com/AidALL/ghost-alice/blob/main/docs/policies/installer-platform-compatibility-matrix.md)
+- [Uninstall](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/uninstall.md)
+- [Runtime gates](https://github.com/AidALL/ghost-alice/blob/main/docs/policies/session-gate-matrix.md)
+- [Skills](https://github.com/AidALL/ghost-alice/blob/main/docs/reference/skills.md)
