@@ -24,11 +24,9 @@ Language: [English](operating-model-closed-loop-reasoning) | 한국어
 | 1 · 주장별 근거 판단 | 개별 주장과 원본 출처 | 각 주장이 원본 근거로 뒷받침되는지, 모순되거나 미해결인지 판단하고 주장별 결과를 보존합니다. |
 | 2 · 응답 전체 판단 | 1단계 판단, 사용자 목적·제약과 응답 원고 전체 | 응답 전체의 적합성, 누락, 충돌과 남은 요구를 판단합니다. 개별 주장의 정확성만으로 전체 목적이 충족되지는 않습니다. |
 
-모델은 자신의 결과를 후하게 평가하는 경향이 있으므로, 응답 전체 판단은 사용자가 명시하거나 승인한 조건과 답변을 비교하며, 어시스턴트는 자신의 답변 승인을 근거로 삼지 않습니다. 어시스턴트가 필수 조건을 추론했다면 그 조건을 결과와 함께 가정으로 보고합니다. 되돌리기 어려운 결과가 어시스턴트 자신의 해석만을 대조 기준으로 삼는 전체 조건에 달려 있으면, 어시스턴트는 그 조건에 독립 검토를 사용합니다.
+검토 기록이 필요한 답변에서는 모델이 원고의 검토 대상 주장과 원본 출처를 명시하고, 호스트 도구가 반환한 정확한 검토 입력으로 위의 두 판단을 수행합니다. Core는 주장별 판단 목록과 응답 전체 판단을 함께 저장합니다. 출처 기반 설명도 두 판단을 따로 보존하지만 완료 기준·완료 블록·새 검증 시각·Ghost-ALICE Autopilot 접수를 만들지 않습니다. 지원되는 답변이 미완료 작업을 정확히 설명할 수 있으며 미해결 기준은 계속 미충족 상태입니다.
 
-검토 기록이 필요한 답변에서는 모델이 원고의 검토 대상 주장과 원본 출처를 명시하고, 호스트 도구가 반환한 정확한 검토 입력으로 위의 두 판단을 수행합니다. Core는 주장별 판단 목록과 응답 전체 판단을 함께 저장합니다. 출처 기반 설명도 두 판단을 따로 보존하지만 완료 기준·완료 블록·새 검증 시각을 만들지 않습니다. 지원되는 답변이 미완료 작업을 정확히 설명할 수 있으며 미해결 기준은 계속 미충족 상태입니다.
-
-[소스 아키텍처](https://github.com/AidALL/ghost-alice/blob/main/architecture_ko.md#책임과-흐름)는 주체·입력·반환을 설명합니다. 실제 명령과 기록 복구는 [담당 검토 절차](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md#finalization-sequence)를 따릅니다.
+[소스 아키텍처](https://github.com/AidALL/ghost-alice/blob/main/architecture_ko.md#2-답변과-원본-출처를-core에-전달)는 주체·입력·반환을 설명합니다. 실제 명령과 기록 복구는 [담당 검토 절차](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/references/autopilot-publication.md#prepare-and-record-the-response-review)를 따릅니다.
 
 ## 단순한 작업과 복잡한 작업
 
@@ -44,7 +42,7 @@ Language: [English](operating-model-closed-loop-reasoning) | 한국어
 
 ## 추가 검사·완료·미해결 결과의 구분
 
-추가 검사를 수행하기 전에 어시스턴트는 불확실성, 관련된 대안을 구별할 관찰, 얻을 수 있는 결과에 따라 다음 행동이나 조건 판단이 어떻게 달라지는지를 식별합니다. 그런 결과를 식별할 수 없으면 어시스턴트는 검사를 추가하지 않습니다. 적용되는 필수 검사는 계속 요구되며, 필요한 관찰을 할 수 없으면 해당 조건은 미해결 상태로 남습니다.
+추가 검사를 수행하기 전에 어시스턴트는 불확실성, 관련된 대안을 구별할 관찰, 얻을 수 있는 결과에 따라 다음 행동이나 조건 판단이 어떻게 달라지는지를 식별합니다. 그런 결과를 식별할 수 없으면 어시스턴트는 검사를 추가하지 않습니다. 이 결정은 가능한 모든 검사를 소진했다는 주장이 아닙니다. 적용되는 필수 검사는 계속 요구되며, 필요한 관찰을 할 수 없으면 해당 조건은 미해결 상태로 남습니다.
 
 어시스턴트는 변하지 않은 유효한 근거를 원래 출처와 검증 시각으로 재사용합니다. 실제로 발생한 관련 변경, 반대 관찰, 명시적인 재검사 요청 또는 실질적으로 넓어진 주장에 따라 영향받은 근거만 재검토합니다. 기록이나 형식의 실패만으로 원래 업무를 다시 실행하지 않습니다.
 
@@ -56,7 +54,7 @@ Language: [English](operating-model-closed-loop-reasoning) | 한국어
 | 정당한 다음 검사를 식별하지 못했거나 필요한 선행 조건을 사용할 수 없음 | 어시스턴트는 해당 검사 분기를 중단하고 남은 불확실성을 보고합니다. 검사 중단으로 미해결 조건이 충족되지는 않습니다. |
 | 필요한 결정이 사용자에게 속하며 아직 주어지지 않음 | 어시스턴트는 그 결정을 요청하고 의존 작업만 보류합니다. |
 
-한 분기가 미해결 상태여도 독립적인 승인 작업은 계속할 수 있습니다.
+한 분기가 미해결 상태여도 독립적인 승인 작업은 계속할 수 있습니다. Ghost-ALICE Autopilot은 Core 검토 결과와 승인된 후속 계획을 받으며, 주장의 의미를 다시 검토하거나 기록 성공을 새로운 완료 증거로 취급하지 않습니다.
 
 - [증거 검증 절차](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md)
 - [증거 재사용](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/references/verify-or-reuse.md)
