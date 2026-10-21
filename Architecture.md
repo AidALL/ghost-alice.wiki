@@ -7,7 +7,7 @@ The user supplies the objective, constraints and permission. The model respondin
 | Model → host → Core | The model supplies the current session/input and authorized work selection. Core validates the route bindings. | The stored route or a named error returns to the model. The host runs only permitted tools and returns actual observations. |
 | Model → host → Core → model | The model identifies the complete draft, claims under review and original sources. Core returns exact review inputs and references. | The model judges each claim against its original sources, then makes a separate whole-response judgment using those judgments, the complete draft and the user's objective and constraints. |
 | Model → host → Core → model | The model submits both judgments. Core validates their bindings and stores them together. | Only supported reviews return an answer for submission. An unsupported judgment or missing prerequisite returns a decision input for affected correction or unresolved reporting. |
-| Host → Core → host | At Stop, the host adapter passes the answer and the current input to Core. Core compares the completion claim with the recorded review and the remaining necessary work. | Supported with no remaining work: the host stops with no added output. Otherwise the host shows the progress and the recorded necessary work, then stops. |
+| Host → Core → host | At Stop, the host adapter passes the answer and the current input to Core. Core compares the completion claim with the recorded review and the remaining necessary work. | Supported with no remaining work: the host stops with no added output (one exception: when the session first waits for an input whose origin Core could not confirm, the Stop can carry one intake warning, once per session and cause). Otherwise the host shows the progress and the recorded necessary work, then stops. |
 
 At Stop, Core compares and reports, then the host stops. The host has already displayed the answer, so Core's notice follows it.
 
@@ -15,7 +15,7 @@ At Stop, Core compares and reports, then the host stops. The host has already di
 flowchart TB
     T["Host, Claude Code or Codex: the model finishes an answer and Stop fires"] -->|Host-specific Stop input| AI["Host adapter: convert to the common input"]
     AI -->|Common input: answer and current input| CG{"Core: is the completion claim supported by the<br/>recorded review, and does necessary work remain?"}
-    CG -->|Common result: supported, no remaining work| AO["Host adapter: no added output"]
+    CG -->|Common result: supported, no remaining work| AO["Host adapter: no added output,<br/>except one warning for a first input wait"]
     CG -->|Common result: unsupported or work remains,<br/>with progress and recorded necessary work| AN["Host adapter: convert to a notice"]
     AO -->|Stop allowed| E["Host: stop and return control to the user"]
     AN -->|Notice shown, stop allowed| E
