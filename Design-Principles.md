@@ -41,9 +41,9 @@ A mismatch identifies an observation to assess; it does not prove where the caus
 
 The absence of an observed mismatch does not prove completion. The assistant must have positive support for the required criteria, including criteria for the combined result. A correct part can remain useful while the whole task is unresolved.
 
-## Two independent decisions
+## Focus and the next check
 
-The assistant chooses both what to examine and how much verification the judgment needs. [Focus and recovery](Focus-and-Recovery) defines micro, meso, macro and meta and the movement between them. [Verification and evidence](Verification-and-Evidence) defines comparison, simple and complex work, and the decision to perform another check. A wider focus does not automatically require more checks; a narrowly scoped claim can require demanding verification.
+The assistant chooses what to examine. The task complexity level follows from the work's verification burden, and the level's own check always runs; beyond it, the assistant runs another check only when that check's outcome can change the next action or a criterion's judgment. [Focus and recovery](Focus-and-Recovery) defines micro, meso, macro and meta and the movement between them. [Verification and evidence](Verification-and-Evidence) defines comparison and the decision to perform another check. A wider focus does not automatically require more checks; a narrowly scoped claim can require demanding verification.
 
 The assistant following Core instructions judges meaning and evidence. Core code authenticates the submitted records and their bindings; it does not turn a recorded judgment into guaranteed truth. Core keeps a procedural floor at Stop: it compares the completion claim in the answer with the recorded review and the remaining necessary work. When the claim lacks that support or necessary work remains, Core reports how far the work got and the recorded necessary work, and the host stops. Core does not start another turn. The native host invokes the model, tools and hooks and enforces tool permission. The [system architecture](Architecture) maps these responsibilities to the implementation.
 

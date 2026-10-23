@@ -28,21 +28,29 @@ For an answer that requires a recorded review, the model identifies the draft's 
 
 The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md#responsibilities-and-flow) names the actors, inputs and returns. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md#finalization-sequence) defines executable calls and recording recovery.
 
-## Simple and complex work
+## Verification burden and the three levels
 
-Verification burden depends on source selection, source-to-target mapping, constraints, dependencies, uncertainty and recovery cost. Request length, tool count and the selected focus layer do not determine it alone.
+Complexity is measured by verification burden, not tool count. Even a task that looks simple is complex when it includes these conditions.
 
-| Burden | Procedure followed by the current-session assistant |
-| --- | --- |
-| Level 1: a direct comparison is clear and recovery cost is low | Compare the result with the applicable reference. A sufficient observation may settle the judgment without a separate repeated check. |
-| Level 2: judgment depends on source selection, mapping, constraints or dependencies | Identify the unresolved comparisons and plan bounded checks whose outcomes can change the relevant decisions. |
-| Level 3: several interdependent claims or demanding evidence judgments determine the result | Decompose the required comparisons, use independent review when it addresses an identified uncertainty, and assess the combined result as well as its parts. Continue only while a justified next check remains. |
+- A source must be selected.
+- Source and target require interpretation or mapping.
+- A schema, form, policy or platform contract imposes strong constraints.
+- A claim, number or external behavior affects later decisions.
+- Recovery is expensive if the result is wrong.
 
-These levels adjust the work required for a judgment; they do not prescribe a fixed number of tools, reviewers or repetitions. At any level the assistant can widen or narrow its focus when evidence changes the investigation target.
+This task complexity level follows from these properties of the work, and the loop strength follows from the level. When the work reveals a property it did not show at first, the level changes with it. Adversarial verification uses a separate claim scale, the verification complexity level, to decide how many reviewers challenge a claim.
+
+| Level | Nature of the work | Loop strength |
+| --- | --- | --- |
+| level-1 | Obvious, or cheap to recover from if wrong | One lightweight check |
+| level-2 | Needs source choice, form mapping or external evidence | Checkpoint-based comparison with the references |
+| level-3 | Claims, numbers, policy, research, implementation and documentation interlock | The comparison loop is the work itself |
+
+More tool calls do not make a task level-3. A short copy task can be level-2 or higher when source selection and target mapping matter.
 
 ## Another check, completion, or an unresolved result
 
-Before an additional check, the assistant identifies the uncertainty, the observation that can distinguish the relevant alternatives, and how attainable outcomes would change the next action or criterion judgment. If no such outcome is identifiable, the assistant does not add that check. Applicable mandatory checks remain required; an unavailable required observation leaves its criterion unresolved.
+The level's own check always runs. Beyond it, the next check follows from what the comparison leaves unresolved. Before an additional check, the assistant identifies the uncertainty, the observation that can distinguish the relevant alternatives, and how attainable outcomes would change the next action or criterion judgment. If no such outcome is identifiable, the assistant does not add that check. Applicable mandatory checks remain required; an unavailable required observation leaves its criterion unresolved. When several interdependent claims determine the result, the assistant separates the comparisons as the dependencies appear, judges the combined result as well as its parts, and uses independent review when that review addresses an identified uncertainty.
 
 The assistant reuses valid unchanged evidence with its original source and verification time. An actual relevant change, contrary observation, explicit recheck, or a materially broader claim reopens only affected evidence. Recording or formatting failure alone does not require repeating the underlying business operation.
 

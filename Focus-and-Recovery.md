@@ -26,12 +26,12 @@ flowchart TB
     F -->|Subtask or source-to-target match| ME["meso: subtask or mapping"]
     F -->|Combined output or dependencies| MA["macro: integrated result"]
     F -->|Necessity or governing assumption| MT["meta: work premise"]
-    MI -->|Selected uncertainty| B{"What evidence can settle<br/>the selected uncertainty?"}
+    MI -->|Selected uncertainty| B{"What does the task complexity level<br/>require for the selected uncertainty?"}
     ME -->|Selected uncertainty| B
     MA -->|Selected uncertainty| B
     MT -->|Selected uncertainty| B
-    B -->|A direct comparison is enough| L["Compare the result with its original reference"]
-    B -->|Several comparisons matter| H["Separate the uncertain claims, mappings<br/>or dependencies and compare their references"]
+    B -->|"level-1: one lightweight check"| L["Compare the result with its original reference"]
+    B -->|"level-2 or level-3: checkpoints or the comparison loop"| H["Separate the uncertain claims, mappings<br/>or dependencies and compare their references"]
     L -->|Findings and unresolved uncertainty| D{"Choose the next authorized action"}
     H -->|Findings and unresolved uncertainty| D
     D -->|Evidence identifies another investigation target| F
@@ -46,7 +46,7 @@ flowchart TB
     U -->|Independent authorized work remains| I
 ```
 
-The assistant chooses each further check only when identifiable outcomes can change its next action or criterion judgment. A different focus label alone is not a reason for another check. [Verification and evidence](Verification-and-Evidence) owns the comparison and checking procedure, including positive support, required observations and evidence reuse.
+Beyond the level's own check, the assistant chooses each further check only when identifiable outcomes can change its next action or criterion judgment. A different focus label alone is not a reason for another check. [Verification and evidence](Verification-and-Evidence) owns the comparison and checking procedure, including positive support, required observations and evidence reuse.
 
 ## Correction, authority and stopping
 
