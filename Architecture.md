@@ -5,6 +5,13 @@
 The user supplies the objective, constraints and permission. Core is the collection of how the generative backend works under this philosophy: the common contract, the skills and the Core code. An adapter translates Core for one host, Claude Code or Codex. The native host executes requested tools and registered hooks and returns results to the relevant conversation. The model responding in the current conversation follows Core's instructions, selects work and judges meaning.
 
 ```mermaid
+---
+config:
+  look: classic
+  layout: dagre
+  flowchart:
+    curve: linear
+---
 flowchart TB
     subgraph GA["Ghost-ALICE"]
         C["Core: how the generative backend works under this philosophy<br/>common contract, skills, Core code"]
@@ -44,6 +51,13 @@ Core and the adapters are Ghost-ALICE; the hosts and the generative backends are
 At Stop, Core code compares and reports, then the host stops. The host has already displayed the answer, so the notice follows it.
 
 ```mermaid
+---
+config:
+  look: classic
+  layout: dagre
+  flowchart:
+    curve: linear
+---
 flowchart TB
     T["Host, Claude Code or Codex: the model finishes an answer and Stop fires"] -->|Host-specific Stop input| AI["Host adapter: convert to the common input"]
     AI -->|Common input: answer and current input| CG{"Core code: is the completion claim supported by the<br/>recorded review, and does necessary work remain?"}

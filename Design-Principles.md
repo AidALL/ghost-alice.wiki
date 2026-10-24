@@ -11,6 +11,13 @@ The current-session assistant is the model responding in the native conversation
 Except for the user and host boxes, the decisions in this diagram belong to the model responding in the current conversation. Arrows carry the result, evidence or condition used for the next decision. Actual review-file transport and storage follow the host-tool path in the [architecture](Architecture).
 
 ```mermaid
+---
+config:
+  look: classic
+  layout: dagre
+  flowchart:
+    curve: linear
+---
 flowchart TB
     U["User: objective, constraints and permission"] -->|"Input as is (user-said)"| I["Model: interpret the input (interpreted-as):<br/>objective, constraints and done conditions"]
     I -->|Interpretation and its assumptions| Q{"Does an assumption the user did not state<br/>change the next action?"}
@@ -55,6 +62,14 @@ The assistant following Core instructions judges meaning and evidence. Core code
 The philosophy is implemented and operated inside one structure, and each boundary in it follows from the philosophy.
 
 ```mermaid
+---
+config:
+  look: classic
+  layout: dagre
+  flowchart:
+    curve: linear
+    rankSpacing: 120
+---
 flowchart TB
   U["User<br/>supplies the objective and authority"]
   subgraph GA["Ghost-ALICE"]

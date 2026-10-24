@@ -20,6 +20,13 @@ The assistant can correct its own assumption, abandon unnecessary discretionary 
 All choices below are made by the model in the current conversation. The diagram separates the investigation target from the evidence needed; its arrows are decision conditions or observations. An actual correction is requested through host tools, and the returned result becomes the next comparison input. Evidence can widen or narrow the focus or identify another target at the same scope; visiting all four is unnecessary.
 
 ```mermaid
+---
+config:
+  look: classic
+  layout: dagre
+  flowchart:
+    curve: linear
+---
 flowchart TB
     I["Model reads the objective, actual results<br/>and contrary original evidence"] -->|Objective, results and contrary evidence| F{"What needs investigation now?"}
     F -->|One action or result| MI["micro: individual result"]
