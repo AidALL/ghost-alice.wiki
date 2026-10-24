@@ -50,6 +50,18 @@ The assistant following Core instructions judges meaning and evidence. Core code
 - [Operating model](https://github.com/AidALL/ghost-alice/blob/main/platforms/common-governance.md#operating-model)
 - [Source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md)
 
+## Structure boundaries
+
+The philosophy is implemented and operated inside one structure, and each boundary in it follows from the philosophy.
+
+- The philosophy lives only in Core: the common contract, the skills and the Core code. An adapter translates Core for one host and carries no philosophy of its own; an adapter that restates a Core rule breaks this boundary.
+- The host app and the generative backend are outside Ghost-ALICE. Ghost-ALICE supplies instructions and records through hooks, and it cannot force either one. For this reason Core blocks no tool, and Ghost-ALICE's own failure never stops the user's work.
+- The user stands outside the structure and supplies the objective and authority. Confirming the user's intent is where the philosophy starts.
+- An add-on stands outside Core. Core knows no add-on; it leaves a Stop notice that anyone can read, and an add-on attaches its own action after that notice.
+- The way the model works is part of Core's design. The way the project builds and changes Ghost-ALICE, described in the [contributing guide](https://github.com/AidALL/ghost-alice/blob/main/CONTRIBUTING.md), applies to building this structure and does not run inside it.
+
+[Architecture: structure and boundaries](Architecture#structure-and-boundaries) shows what sits where.
+
 ---
 
 [← Home](Home) · [Verification and Evidence →](Verification-and-Evidence)
