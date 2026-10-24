@@ -54,6 +54,34 @@ The assistant following Core instructions judges meaning and evidence. Core code
 
 The philosophy is implemented and operated inside one structure, and each boundary in it follows from the philosophy.
 
+```mermaid
+flowchart TB
+  U["User<br/>supplies the objective and authority"]
+  subgraph GA["Ghost-ALICE"]
+    C["Core: how the generative backend works under this philosophy<br/>common contract, skills and procedures,<br/>Core code (hooks, ledger, context gateway)"]
+    subgraph AD["Adapters: one per host, no rule of their own"]
+      AC["for Claude Code"]
+      AX["for Codex"]
+    end
+  end
+  subgraph OUT["Outside Ghost-ALICE: cannot be forced"]
+    HC["Host app: Claude Code"] -->|"model requests"| BC["Generative backend: Claude"]
+    HX["Host app: Codex"] -->|"model requests through the context gateway"| BX["Generative backend: GPT"]
+  end
+  X["Add-on such as Autopilot<br/>outside Core, attaches its action after the notice"]
+  P["The project's way of building<br/>contributing guide"]
+  C -->|"translated without restating its rules"| AD
+  AC -->|"installed into"| HC
+  AX -->|"installed into"| HX
+  U -->|"input; the model confirms the intent first: the starting point"| HC
+  U -->|"input"| HX
+  C -.->|"instructions and records only;<br/>blocks no tool; its failure never stops the work"| OUT
+  C -.->|"Stop notice anyone can read"| X
+  P -->|"builds and changes it, from outside"| GA
+```
+
+Read the figure from Core outward. Core is the collection of how the generative backend works under this philosophy: the common contract, the skills and procedures, and the Core code (hooks, ledger and context gateway). An adapter translates Core for one host and adds no rule of its own. The installer already puts the one common contract into a Claude Code template and a Codex template, and each template adds only that host's mechanics, so supporting another host, such as Gemini, means adding one adapter. The far side of an adapter is the host app, not the model: the generative backend, such as Claude or GPT, receives Core's instructions through its host app. The context gateway is the one part that stands between a host app and the model API, and it handles the model-side request format. Some host formats still sit in Core code (Codex configuration, Claude tool names, the Codex patch format), so today another host also needs Core changes.
+
 - The philosophy lives only in Core: the common contract, the skills and the Core code. An adapter translates Core for one host and carries no philosophy of its own; an adapter that restates a Core rule breaks this boundary.
 - The host app and the generative backend are outside Ghost-ALICE. Ghost-ALICE supplies instructions and records through hooks, and it cannot force either one. For this reason Core blocks no tool, and Ghost-ALICE's own failure never stops the user's work.
 - The user stands outside the structure and supplies the objective and authority. Confirming the user's intent is where the philosophy starts.
