@@ -1,4 +1,4 @@
-언어: 🇺🇸 English | [🇰🇷 한국어](검증과-증거)
+[🇺🇸 English](Verification-and-Evidence) | [🇰🇷 한국어](검증과-증거)
 
 The current-session assistant compares a provisional result with a relevant reference to decide whether to adopt that result, correct affected work, or retain an unresolved criterion. This comparison is part of producing the requested result, not only a final report-format check. The [design principles](Design-Principles) show the comparison and feedback loop; [focus and recovery](Focus-and-Recovery) explains how the assistant selects its investigation scope.
 

@@ -1,4 +1,4 @@
-언어: 🇺🇸 English | [🇰🇷 한국어](아키텍처)
+[🇺🇸 English](Architecture) | [🇰🇷 한국어](아키텍처)
 
 ## Structure and boundaries
 

@@ -1,4 +1,4 @@
-언어: 🇺🇸 English | [🇰🇷 한국어](판단-범위와-복구)
+[🇺🇸 English](Focus-and-Recovery) | [🇰🇷 한국어](판단-범위와-복구)
 
 The current-session assistant chooses the object of its next judgment from the user's objective, current results and contrary evidence. The four focus layers are alternative scopes of investigation. They are not four mandatory stages, a one-way escalation ladder, or four levels of verification intensity.
 

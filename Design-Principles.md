@@ -1,4 +1,4 @@
-언어: 🇺🇸 English | [🇰🇷 한국어](설계-원칙)
+[🇺🇸 English](Design-Principles) | [🇰🇷 한국어](설계-원칙)
 
 Ghost-ALICE aims to make the assistant's work consistently more dependable by preserving the user's actual objective, comparing results with original evidence, and correcting mismatches. The design objective is a higher quality floor for that work. A procedure, authenticated record, or passing individual check does not by itself establish that the user's requested result is correct.
 
@@ -70,20 +70,20 @@ flowchart TB
   end
   X["Add-on such as Autopilot<br/>outside Core, attaches its action after the notice"]
   P["The project's way of building<br/>contributing guide"]
-  C -->|"translated without restating its rules"| AD
+  C -->|"translated; restates only rules needed before the contract is read, in the contract's words"| AD
   AC -->|"installed into"| HC
   AX -->|"installed into"| HX
   U -->|"input; the model confirms the intent first: the starting point"| HC
   U -->|"input"| HX
-  C -.->|"instructions and records only;<br/>blocks no tool; its failure never stops the work"| OUT
+  C -.->|"instructions and records within the limits of hosts and backends;<br/>Core code blocks no tool; its failure never stops the work"| OUT
   C -.->|"Stop notice anyone can read"| X
   P -->|"builds and changes it, from outside"| GA
 ```
 
 Read the figure from Core outward. Core is the collection of how the generative backend works under this philosophy: the common contract, the skills and procedures, and the Core code (hooks, ledger and context gateway). An adapter translates Core for one host and adds no rule of its own. The installer already puts the one common contract into a Claude Code template and a Codex template, and each template adds only that host's mechanics, so supporting another host, such as Gemini, means adding one adapter. The far side of an adapter is the host app, not the model: the generative backend, such as Claude or GPT, receives Core's instructions through its host app. The context gateway is the one part that stands between a host app and the model API, and it handles the model-side request format. Some host formats still sit in Core code (Codex configuration, Claude tool names, the Codex patch format), so today another host also needs Core changes.
 
-- The philosophy lives only in Core: the common contract, the skills and the Core code. An adapter translates Core for one host and carries no philosophy of its own; an adapter that restates a Core rule breaks this boundary.
-- The host app and the generative backend are outside Ghost-ALICE. Ghost-ALICE supplies instructions and records through hooks, and it cannot force either one. For this reason Core blocks no tool, and Ghost-ALICE's own failure never stops the user's work.
+- The philosophy lives only in Core: the common contract, the skills and the Core code. An adapter translates Core for one host and carries no philosophy of its own. When the model needs a Core rule before it has read the contract or when it cannot read it, the adapter carries that rule in the contract's words; any other restatement of a Core rule breaks this boundary.
+- The host app and the generative backend are outside Ghost-ALICE. Ghost-ALICE cannot guarantee how either one behaves; it supplies instructions and records through hooks within the limits they expose. Core code blocks no tool and no answer by design, although hooks could block, and Ghost-ALICE's own failure never stops the user's work.
 - The user stands outside the structure and supplies the objective and authority. Confirming the user's intent is where the philosophy starts.
 - An add-on stands outside Core. Core knows no add-on; it leaves a Stop notice that anyone can read, and an add-on attaches its own action after that notice.
 - The way the model works is part of Core's design. The way the project builds and changes Ghost-ALICE, described in the [contributing guide](https://github.com/AidALL/ghost-alice/blob/main/CONTRIBUTING.md), applies to building this structure and does not run inside it.

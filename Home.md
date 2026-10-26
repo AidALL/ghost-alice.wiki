@@ -1,4 +1,4 @@
-언어: 🇺🇸 English | [🇰🇷 한국어](홈)
+[🇺🇸 English](Home) | [🇰🇷 한국어](홈)
 
 Ghost-ALICE connects the user's objective, authorized work and original evidence. This wiki explains the design of Core `0.5.1`. Executable instructions, installation and the runtime architecture are maintained with the code in the [source repository](https://github.com/AidALL/ghost-alice).
 
