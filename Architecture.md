@@ -59,10 +59,6 @@ A supported answer can accurately describe unfinished work; partial evidence doe
 
 The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md) owns the runtime diagram, exact interfaces and implementation references. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md#finalization-sequence) defines calls, evidence reuse, recording recovery and delivery. [Design principles](Design-Principles), [verification and evidence](Verification-and-Evidence), and [focus and recovery](Focus-and-Recovery) explain the model's reasoning.
 
-Core code binds native tool activity to the latest human input, including a new question inside an ongoing host turn. Earlier tool calls do not make that question a tool-using request; unresolved actor or intake binding stays unavailable. Registered source-backed explanations use their own complete-response review. Automatic retained-claim matching applies only when original retained claims cover the entire answer, and explicit evidence reports remain validated. Review lookup permits only blank separator lines between a completion control marker and its first field; stored original proof and source digests remain unchanged.
-
-The installed Core code loads the ledger and related modules from the selected Core runtime deployment. The source checkout is an installation input, not a fallback for missing installed modules.
-
 ---
 
 [← Focus and Recovery](Focus-and-Recovery) · [Addon Authoring →](Addon-Authoring)
