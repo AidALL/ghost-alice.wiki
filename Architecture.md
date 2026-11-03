@@ -2,7 +2,7 @@
 
 ## Structure and boundaries
 
-The user supplies the objective, constraints and permission. Core is the collection of how the generative backend works under this philosophy: the common contract, the skills and the Core code. An adapter translates Core for one host, Claude Code or Codex. The native host executes requested tools and registered hooks and returns results to the relevant conversation. The model responding in the current conversation follows Core's instructions, selects work and judges meaning.
+The user supplies the objective, constraints and permission. Core is the collection of how the generative backend works under this philosophy: the common contract, the skills and the Core code. An adapter translates Core for one host, Claude Code or Codex. The native host executes requested tools and registered hooks and returns results to the relevant conversation. The response model in the current conversation follows Core's instructions, selects work and judges meaning.
 
 ```mermaid
 flowchart TB

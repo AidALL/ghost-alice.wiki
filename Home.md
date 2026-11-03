@@ -6,7 +6,7 @@ Ghost-ALICE connects the user's objective, authorized work and original evidence
 
 1. [Design Principles](Design-Principles): why the user's objective is the standard of judgment, and how comparison and feedback correct the work
 2. [Verification and Evidence](Verification-and-Evidence): how a result is compared with its reference, and what separates completion from an unresolved result
-3. [Focus and Recovery](Focus-and-Recovery): how the assistant chooses what to investigate next and corrects work within existing authority
+3. [Focus and Recovery](Focus-and-Recovery): how the response model chooses what to investigate next and corrects work within existing authority
 4. [Architecture](Architecture): who does what at each handoff, and what Core does at Stop
 5. [Addon Authoring](Addon-Authoring): how to package an addon for the Core installer
 
