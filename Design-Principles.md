@@ -13,7 +13,7 @@ Except for the user and host boxes, the decisions in this diagram belong to the 
 ```mermaid
 flowchart TB
     U["User: objective, constraints and permission"] -->|"Input as is (user-said)"| I["Model: interpret the input (interpreted-as):<br/>objective, constraints and done conditions"]
-    I -->|Interpretation and its assumptions| Q{"Does an assumption the user did not state<br/>change the next action?"}
+    I -->|Interpretation and its assumptions| Q{"Do the user's words leave more than one reasonable reading<br/>that changes the next action, or a decision only the user can make?"}
     Q -->|Yes| K["Model: end the answer with a question that states<br/>the assumption and what changes if it is wrong"]
     K -->|Confirmation question| U
     Q -->|No; the intent is clear| P["Model: choose work and relevant references"]
@@ -35,7 +35,7 @@ flowchart TB
     D -->|Changed evidence| P
 ```
 
-Every input passes through interpretation before the model chooses work. The input as is (`user-said: `) stays in the host transcript. The model's interpretation (`interpreted-as: `) holds the objective, constraints and done conditions. For work that needs tools, the model records a new or changed interpretation before the first tool call. When an assumption the user did not state would change the next action, the model ends its answer with a confirmation question that states the assumption and what changes if it is wrong. The user's answer arrives as a new input. The second judgment compares the whole answer with this interpretation.
+Every input passes through interpretation before the model chooses work. The input as is (`user-said: `) stays in the host transcript. The model's interpretation (`interpreted-as: `) holds the objective, constraints and done conditions. For work that needs tools, the model records a new or changed interpretation in the intent ledger before the first tool call. When the user's words leave more than one reasonable reading and the next action differs between them, or when a decision belongs to the user, the model ends its answer with a confirmation question that states the assumption it made where the user's words were silent and what changes if it is wrong. The user's answer arrives as a new input. The second judgment compares the whole answer with this interpretation.
 
 A mismatch identifies an observation to assess; it does not prove where the cause lies or require recovery. When the objective and required dependencies are unaffected, the response model may leave the detail unresolved or omit nonessential work. When correction is needed, it may widen its focus to a dependency or premise and then narrow its focus to the affected action after investigating the cause. Revising affected work does not require restarting every completed step. The response model preserves valid unaffected results, original sources and original verification times.
 

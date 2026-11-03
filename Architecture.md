@@ -24,7 +24,7 @@ flowchart TB
     AC -->|installed into| HC
     AX -->|installed into| HX
     HC -->|model requests| BC
-    HX -->|model requests| BX
+    HX -->|model requests through the context gateway| BX
     U -->|input| HC
     U -->|input| HX
     C -.->|Stop notice anyone can read| AD
