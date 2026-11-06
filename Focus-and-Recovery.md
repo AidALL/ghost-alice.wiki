@@ -13,7 +13,7 @@ The response model chooses the object of its next judgment from the user's objec
 
 The response model first judges whether an observed mismatch affects the objective or a necessary dependency. It need not investigate or recover a nonessential branch. When investigation is needed, the observed mismatch is the starting point for locating the cause. Evidence may justify widening the investigation to a dependency, shared assumption or task definition. Once the cause and affected targets are sufficiently identified for the next action, the response model narrows its work to those targets. A scope change preserves valid unaffected results and does not grant additional authority.
 
-The response model can correct its own assumption, abandon unnecessary discretionary work, or revise its own implementation plan within existing authorization. The response model asks the user when a necessary decision belongs to the user and has not been supplied. It does not silently discard an explicit requirement or change a user-owned constraint.
+Before carrying out new work, a new file or a follow-up that it thought of itself, the response model first judges whether that work is necessary. The response model can correct its own assumption, abandon unnecessary discretionary work, or revise its own implementation plan within existing authorization. The response model asks the user when a necessary decision belongs to the user and has not been supplied. It does not silently discard an explicit requirement or change a user-owned constraint.
 
 ## Focus and verification burden
 
@@ -56,6 +56,7 @@ Stopping a check, fulfilling a task and waiting for a prerequisite are different
 
 A wider investigation or a registered work item does not itself execute that work. The [system architecture](Architecture) identifies the response model, Core code and host responsible for the actual judgments, records and execution handoffs.
 
+- [Work necessity](https://github.com/AidALL/ghost-alice/blob/main/necessity-gate/SKILL.md)
 - [Work boundary](https://github.com/AidALL/ghost-alice/blob/main/boundary-contract/SKILL.md)
 - [Repair limits](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/systematic-debugging/SKILL.md#incident-accounting-and-continuation)
 

@@ -21,7 +21,7 @@ flowchart TB
     H -->|Actual observations and original sources| A["Model: draft the answer from the results"]
     A -->|Draft claims and source contents| C["First judgment: compare each claim<br/>with its original evidence"]
     C -->|Claim verdicts, sources and reasons| CW["Second judgment: compare the whole answer<br/>with the objective and constraints"]
-    I -->|Interpreted objective, constraints and done conditions| CW
+    I -->|Input as is and interpreted objective, constraints and done conditions| CW
     CW -->|Conflicts, omissions and supported results| M{"Does a mismatch affect a required<br/>result or dependency?"}
     M -->|Yes| R["Investigate enough to select the affected correction"]
     R -->|Needed authorized action is available| P
@@ -35,7 +35,7 @@ flowchart TB
     D -->|Changed evidence| P
 ```
 
-Every input passes through interpretation before the model chooses work. The input as is (`user-said: `) stays in the host transcript. The model's interpretation (`interpreted-as: `) holds the objective, constraints and done conditions. For work that needs tools, the model records a new or changed interpretation in the intent ledger before the first tool call. A level-1 lookup that only reads local sources, with no modification, no external source and no analysis beyond reporting what it found, records no interpretation. When the lookup comes to require a modification, an external source, an analysis or a completion, fix or verification claim, the model records the interpretation before its next tool call. When the user's words leave more than one reasonable reading and the next action differs between them, or when a decision belongs to the user, the model ends its answer with a confirmation question that states the assumption it made where the user's words were silent and what changes if it is wrong. The user's answer arrives as a new input. The second judgment compares the whole answer with this interpretation.
+Every input passes through interpretation before the model chooses work. The input as is (`user-said: `) stays in the host transcript. The model's interpretation (`interpreted-as: `) holds the objective, constraints and done conditions. For work that needs tools, the model, before the next tool call, records a new or changed interpretation in the intent ledger and shows it to the user as an `interpreted-as: ` line. A level-1 lookup that only reads local sources, with no modification, no external source and no analysis beyond reporting what it found, neither records nor shows an interpretation. When the lookup comes to require a modification, an external source, an analysis or a completion, fix or verification claim, the model records and shows the interpretation before its next tool call. When the user's words leave more than one reasonable reading and the next action differs between them, or when a decision belongs to the user, the model ends its answer with a confirmation question that states the assumption it made where the user's words were silent and what changes if it is wrong. The user's answer arrives as a new input. The second judgment compares the whole answer with the input as is and this interpretation.
 
 A mismatch identifies an observation to assess; it does not prove where the cause lies or require recovery. When the objective and required dependencies are unaffected, the response model may leave the detail unresolved or omit nonessential work. When correction is needed, it may widen its focus to a dependency or premise and then narrow its focus to the affected action after investigating the cause. Revising affected work does not require restarting every completed step. The response model preserves valid unaffected results, original sources and original verification times.
 
@@ -66,7 +66,7 @@ flowchart TB
   end
   subgraph OUT["Outside Ghost-ALICE: behavior not guaranteed"]
     HC["Host app: Claude Code"] -->|"model requests"| BC["Generative backend: Claude"]
-    HX["Host app: Codex"] -->|"model requests through the context gateway"| BX["Generative backend: GPT"]
+    HX["Host app: Codex"] -->|"model requests"| BX["Generative backend: GPT"]
   end
   X["Add-on<br/>outside Core, attaches its action after the notice"]
   P["The project's way of building<br/>contributing guide"]
@@ -86,7 +86,7 @@ Read the figure from Core outward. Core is the collection of how the generative 
 - The host app and the generative backend are outside Ghost-ALICE. Ghost-ALICE cannot guarantee how either one behaves; it supplies instructions and records through hooks within the limits they expose. Core code blocks no tool call, answer or model request by design, although its hooks and the context gateway could. Ghost-ALICE's own failure must not stop the user's work either.
 - The user stands outside the structure and supplies the objective and authority. Confirming the user's intent is where the philosophy starts. io-trace is the device that lets the user see what the AI model touched.
 - An add-on stands outside Core. Core knows no particular add-on and is complete without one; it leaves a Stop notice that anyone can read, and an add-on attaches its own action after that notice.
-- The way the model works is part of Core's design. The way the project builds and changes Ghost-ALICE, described in the [contributing guide](https://github.com/AidALL/ghost-alice/blob/main/CONTRIBUTING.md), applies to building this structure and does not run inside it.
+- The way the model works is part of Core's design. The way the project builds and changes Ghost-ALICE applies to building this structure and does not run inside it. Its implementation principles are these. Each responsibility has one owner. What has the same function or states the same fact, in any wording or call structure, stays once across code, prompts, prose, comments and tests, except a copy with an intentional difference or a copy placed where the rule must act. A name sets a responsibility and follows logic, not an official name. What was removed to reduce input is not restored before the final decision is traced. The contribution procedure is in the [contributing guide](https://github.com/AidALL/ghost-alice/blob/main/CONTRIBUTING.md).
 
 [Architecture: structure and boundaries](Architecture#structure-and-boundaries) shows what sits where.
 
