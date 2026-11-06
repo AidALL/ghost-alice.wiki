@@ -4,7 +4,7 @@ Ghost-ALICE aims to make the response model's work consistently more dependable 
 
 Ghost-ALICE is designed for a cooperative response model that follows the user's instructions and the installed contract. It catches that model's mistakes, omissions and drift.
 
-The response model is the model that answers the user in the native conversation. It constructs a provisional work plan, performs authorized actions, judges the results against their references, and revises the affected work when the comparison supplies a reason. The response model can change a procedure it selected when that procedure obstructs the user's objective. Checks that the user or the installed contract requires stay required, and a required check that cannot run leaves its criterion unresolved. More gates, more repetition, and longer prompts are not objectives.
+The response model is the model that answers the user in the native conversation. It constructs a provisional work plan, performs authorized actions, judges the results against their references, and revises the affected work when the comparison supplies a reason. The response model can change a procedure it selected when that procedure obstructs the user's objective. Checks that the user or the installed contract requires stay required, and a required check that cannot run leaves its criterion unresolved. More gates, more repetition, and longer prompts are not objectives. Ghost-ALICE reduces the input that reaches the generative backend. Each rule stays with one owner, other places point to it, and a summary says what is where. The measure is where a rule acts, not its character count: a copy placed where and when the rule must act stays, and so does what is needed after compaction or resumption.
 
 ## Comparison and feedback
 
@@ -35,7 +35,7 @@ flowchart TB
     D -->|Changed evidence| P
 ```
 
-Every input passes through interpretation before the model chooses work. The input as is (`user-said: `) stays in the host transcript. The model's interpretation (`interpreted-as: `) holds the objective, constraints and done conditions. For work that needs tools, the model records a new or changed interpretation in the intent ledger before the first tool call. When the user's words leave more than one reasonable reading and the next action differs between them, or when a decision belongs to the user, the model ends its answer with a confirmation question that states the assumption it made where the user's words were silent and what changes if it is wrong. The user's answer arrives as a new input. The second judgment compares the whole answer with this interpretation.
+Every input passes through interpretation before the model chooses work. The input as is (`user-said: `) stays in the host transcript. The model's interpretation (`interpreted-as: `) holds the objective, constraints and done conditions. For work that needs tools, the model records a new or changed interpretation in the intent ledger before the first tool call. A level-1 lookup that only reads local sources, with no modification, no external source and no analysis beyond reporting what it found, records no interpretation. When the lookup comes to require a modification, an external source, an analysis or a completion, fix or verification claim, the model records the interpretation before its next tool call. When the user's words leave more than one reasonable reading and the next action differs between them, or when a decision belongs to the user, the model ends its answer with a confirmation question that states the assumption it made where the user's words were silent and what changes if it is wrong. The user's answer arrives as a new input. The second judgment compares the whole answer with this interpretation.
 
 A mismatch identifies an observation to assess; it does not prove where the cause lies or require recovery. When the objective and required dependencies are unaffected, the response model may leave the detail unresolved or omit nonessential work. When correction is needed, it may widen its focus to a dependency or premise and then narrow its focus to the affected action after investigating the cause. Revising affected work does not require restarting every completed step. The response model preserves valid unaffected results, original sources and original verification times.
 
@@ -43,9 +43,9 @@ The absence of an observed mismatch does not prove completion. The response mode
 
 ## Focus and the next check
 
-The response model chooses what to examine. The task complexity level follows from the work's verification burden, and the level's own check always runs; beyond it, the response model runs another check only when that check's outcome can change the next action or a criterion's judgment. [Focus and recovery](Focus-and-Recovery) defines micro, meso, macro and meta and the movement between them. [Verification and evidence](Verification-and-Evidence) defines comparison and the decision to perform another check. A wider focus does not automatically require more checks; a narrowly scoped claim can require demanding verification.
+Core requires no declaration that can only be made by knowing the future. The interpretation, the nature of an action, the location of a source and the task complexity level that the response model sets before the work are hypotheses, and the response model corrects them when the work reveals new facts. The response model chooses what to examine. The task complexity level follows from the work's verification burden, and the level's own check always runs; beyond it, the response model runs another check only when that check's outcome can change the next action or a criterion's judgment. [Focus and recovery](Focus-and-Recovery) defines micro, meso, macro and meta and the movement between them. [Verification and evidence](Verification-and-Evidence) defines comparison and the decision to perform another check. A wider focus does not automatically require more checks; a narrowly scoped claim can require demanding verification.
 
-The response model following Core instructions judges meaning and evidence. Core code authenticates the submitted records and their bindings; it does not turn a recorded judgment into guaranteed truth. Core keeps a procedural floor at Stop: it compares the completion claim in the answer with the recorded review and the remaining necessary work. When the claim lacks that support or necessary work remains, Core reports how far the work got and the recorded necessary work, and the host stops. Core does not start another turn. The native host invokes the model, tools and hooks and enforces tool permission. The [system architecture](Architecture) maps these responsibilities to the implementation.
+The response model following Core instructions judges meaning and evidence. Core code authenticates the submitted records and their bindings; it does not turn a recorded judgment into guaranteed truth. Core keeps a procedural floor at Stop: it compares the answer with its recorded review. When there is an unsupported claim, an issue found in the check, an unresolved criterion or remaining necessary work the response model declared, Core reports how far the work got and that work, and the host stops. Core does not start another turn. The native host invokes the model, tools and hooks and enforces tool permission. The [system architecture](Architecture) maps these responsibilities to the implementation.
 
 - [Operating model](https://github.com/AidALL/ghost-alice/blob/main/platforms/common-governance.md#operating-model)
 - [Source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md)
@@ -64,11 +64,11 @@ flowchart TB
       AX["for Codex"]
     end
   end
-  subgraph OUT["Outside Ghost-ALICE: cannot be forced"]
+  subgraph OUT["Outside Ghost-ALICE: behavior not guaranteed"]
     HC["Host app: Claude Code"] -->|"model requests"| BC["Generative backend: Claude"]
     HX["Host app: Codex"] -->|"model requests through the context gateway"| BX["Generative backend: GPT"]
   end
-  X["Add-on such as Autopilot<br/>outside Core, attaches its action after the notice"]
+  X["Add-on<br/>outside Core, attaches its action after the notice"]
   P["The project's way of building<br/>contributing guide"]
   C -->|"translated; restates only rules needed before the contract is read, in the contract's words"| AD
   AC -->|"installed into"| HC
@@ -84,8 +84,8 @@ Read the figure from Core outward. Core is the collection of how the generative 
 
 - The philosophy lives only in Core: the common contract, the skills and the Core code. An adapter translates Core for one host and carries no philosophy of its own. When the model needs a Core rule before it has read the contract or when it cannot read it, the adapter carries that rule in the contract's words; any other restatement of a Core rule breaks this boundary.
 - The host app and the generative backend are outside Ghost-ALICE. Ghost-ALICE cannot guarantee how either one behaves; it supplies instructions and records through hooks within the limits they expose. Core code blocks no tool call, answer or model request by design, although its hooks and the context gateway could. Ghost-ALICE's own failure must not stop the user's work either.
-- The user stands outside the structure and supplies the objective and authority. Confirming the user's intent is where the philosophy starts.
-- An add-on stands outside Core. Core knows no add-on; it leaves a Stop notice that anyone can read, and an add-on attaches its own action after that notice.
+- The user stands outside the structure and supplies the objective and authority. Confirming the user's intent is where the philosophy starts. io-trace is the device that lets the user see what the AI model touched.
+- An add-on stands outside Core. Core knows no particular add-on and is complete without one; it leaves a Stop notice that anyone can read, and an add-on attaches its own action after that notice.
 - The way the model works is part of Core's design. The way the project builds and changes Ghost-ALICE, described in the [contributing guide](https://github.com/AidALL/ghost-alice/blob/main/CONTRIBUTING.md), applies to building this structure and does not run inside it.
 
 [Architecture: structure and boundaries](Architecture#structure-and-boundaries) shows what sits where.

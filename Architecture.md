@@ -11,14 +11,14 @@ flowchart TB
         AC["Claude Code adapter"]
         AX["Codex adapter"]
     end
-    subgraph OUT["Outside Ghost-ALICE, not enforceable"]
+    subgraph OUT["Outside Ghost-ALICE, behavior not guaranteed"]
         HC["Host: Claude Code"]
         HX["Host: Codex"]
         BC["Generative backend: Claude"]
         BX["Generative backend: GPT"]
     end
     U["User: objective and authority"]
-    AD["Add-on, such as Autopilot"]
+    AD["Add-on"]
     C -->|translated for Claude Code| AC
     C -->|translated for Codex| AX
     AC -->|installed into| HC
@@ -30,25 +30,25 @@ flowchart TB
     C -.->|Stop notice anyone can read| AD
 ```
 
-Core and the adapters are Ghost-ALICE; the hosts and the generative backends are not, so Ghost-ALICE instructs and records but cannot force them. The user and the add-ons also stand outside. [Design principles: structure boundaries](Design-Principles#structure-boundaries) explains why each boundary sits where it does.
+Core and the adapters are Ghost-ALICE; the hosts and the generative backends are not. Ghost-ALICE therefore cannot guarantee how either one behaves; it instructs and records within the limits they expose. The user and the add-ons also stand outside. [Design principles: structure boundaries](Design-Principles#structure-boundaries) explains why each boundary sits where it does.
 
 ## Handoffs and Stop
 
 | Handoff | Input and actor's action | Return and next condition |
 | --- | --- | --- |
 | Model → host → Core code | The model supplies the current session/input and authorized work selection. Core code validates the route bindings. | The stored route or a named error returns to the model. The host runs only permitted tools and returns actual observations. |
-| Model → host → Core code → model | The model identifies the complete draft, claims under review and original sources. Core code returns exact review inputs and references. | The model judges each claim against its original sources, then makes a separate whole-response judgment using those judgments, the complete draft and the user's objective and constraints. |
-| Model → host → Core code → model | The model submits both judgments. Core code validates their bindings and stores them together. | Only supported reviews return an answer for submission. An unsupported judgment or missing prerequisite returns a decision input for affected correction or unresolved reporting. |
-| Host → Core code → host | At Stop, the host adapter passes the answer and the current input to Core code. Core code compares the completion claim with the recorded review and the remaining necessary work. | Supported with no remaining work: Core code returns no Stop notice and the host stops. Unsupported or with remaining work: the host shows the progress and the recorded necessary work, then stops. In either case, when the session first waits for an input whose origin Core code could not confirm, the Stop can carry one intake warning, once per session and cause. |
+| Model → host → Core code → model | The model identifies the complete draft, claims under review and original sources. Core code returns references to the items to judge and the original sources' locations and digests. | The model judges each claim against its original sources, then makes a separate whole-response judgment using those judgments, the complete draft and the user's objective and constraints. |
+| Model → host → Core code → model | The model submits both judgments. Core code validates their bindings and stores them together. | Core code returns the judgments' status and references. The model submits a supported draft unchanged. An unsupported judgment or missing prerequisite returns a decision input for affected correction or unresolved reporting. |
+| Host → Core code → host | At Stop, the host adapter passes the answer and the current input to Core code. Core code compares the answer with its recorded review. | With an unsupported claim, an issue found in the check, an unresolved criterion or remaining work the response model declared: the host shows the progress and that work, then stops. With none of these: Core code returns no Stop notice and the host stops. In either case, when the session first waits for an input whose origin Core code could not confirm, the Stop can carry one intake warning, once per session and cause. |
 
 At Stop, Core code compares and reports, then the host stops. The host has already displayed the answer, so the notice follows it.
 
 ```mermaid
 flowchart TB
     T["Host, Claude Code or Codex: the model finishes an answer and Stop fires"] -->|Host-specific Stop input| AI["Host adapter: convert to the common input"]
-    AI -->|Common input: answer and current input| CG{"Core code: is the completion claim supported by the<br/>recorded review, and does necessary work remain?"}
-    CG -->|Common result: supported, no remaining work| AO["Host adapter: no Stop notice; one intake warning can follow<br/>a first wait for an input of unconfirmed origin"]
-    CG -->|Common result: unsupported or work remains,<br/>with progress and recorded necessary work| AN["Host adapter: convert to a notice"]
+    AI -->|Common input: answer and current input| CG{"Core code: is there an unsupported claim, an issue found in the check,<br/>an unresolved criterion or declared remaining work?"}
+    CG -->|Common result: none| AO["Host adapter: no Stop notice; one intake warning can follow<br/>a first wait for an input of unconfirmed origin"]
+    CG -->|Common result: present,<br/>with progress and declared remaining work| AN["Host adapter: convert to a notice"]
     AO -->|Stop allowed| E["Host: stop and return control to the user"]
     AN -->|Notice shown, stop allowed| E
 ```
