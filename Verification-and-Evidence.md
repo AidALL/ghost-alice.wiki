@@ -58,7 +58,7 @@ The response model reuses valid unchanged evidence with its original source and 
 | --- | --- |
 | Evidence supports the required criteria, including the combined result | The response model may report that requested result as fulfilled. |
 | A criterion is unsupported and a justified authorized action is available | The response model retains the supported results and performs the affected work or check. |
-| An unresolved detail does not affect the objective or required dependencies | The response model may retain that detail as unresolved or omit nonessential work. It does not invent a recovery task or mark an unmet requirement successful. |
+| An unresolved detail does not affect the objective or required dependencies | The response model reports that detail as unresolved and may omit nonessential work. It does not invent a recovery task or mark an unmet requirement successful. |
 | No justified further check is identified, or a necessary prerequisite is unavailable | The response model stops that checking branch and reports the remaining uncertainty. Stopping checks does not satisfy the unresolved criterion. |
 | A required decision belongs to the user and has not been supplied | The response model asks for that decision and suspends only dependent work. |
 
