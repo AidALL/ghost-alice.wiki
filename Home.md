@@ -1,12 +1,12 @@
 [🇺🇸 English](Home) | [🇰🇷 한국어](홈)
 
-Ghost-ALICE connects the user's objective, authorized work and original evidence. This wiki explains the design of Core `0.5.1`. Executable instructions, installation and the runtime architecture are maintained with the code in the [source repository](https://github.com/AidALL/ghost-alice).
+Ghost-ALICE connects the human user's objective, the work that the human user's instructions authorize, and original evidence. This wiki explains the design of Core `0.5.1`. Executable instructions, installation and the runtime architecture are maintained with the code in the [source repository](https://github.com/AidALL/ghost-alice).
 
 ## Read in order
 
-1. [Design Principles](Design-Principles): why the user's objective is the standard of judgment, and how comparison and feedback correct the work
+1. [Design Principles](Design-Principles): why the human user's objective is the standard of judgment, and how comparison and feedback correct the work
 2. [Verification and Evidence](Verification-and-Evidence): how a result is compared with its reference, and what separates completion from an unresolved result
-3. [Focus and Recovery](Focus-and-Recovery): how the response model chooses what to investigate next and corrects work within existing authority
+3. [Focus and Recovery](Focus-and-Recovery): how the response model chooses what to investigate next and corrects work within what the human user's instructions already authorize
 4. [Architecture](Architecture): who does what at each handoff, and what Core does at Stop
 5. [Addon Authoring](Addon-Authoring): how to package an addon for the Core installer
 
