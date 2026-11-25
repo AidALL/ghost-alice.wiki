@@ -69,15 +69,17 @@ flowchart TB
     HX["Host: Codex"] -->|"model requests"| BX["Generative backend: GPT"]
   end
   X["Add-on<br/>outside Core, attaches its action after the notice"]
-  P["The project's way of building<br/>contributing guide"]
-  C -->|"translated; restates only rules needed before the contract is read, in the contract's words"| AD
+  P["Contributor follows the project’s contributing guide"]
+  C -->|"Claude Code adapter translates Core for Claude Code"| AC
+  C -->|"Codex adapter translates Core for Codex"| AX
   AC -->|"installed into"| HC
   AX -->|"installed into"| HX
   U -->|"input; the response model first confirms what the human user wants: the starting point"| HC
   U -->|"input"| HX
   C -.->|"instructions and records within the limits of hosts and backends;<br/>Core code blocks no tool call, answer or model request"| OUT
   C -.->|"Stop notice anyone can read"| X
-  P -->|"builds and changes it, from outside"| GA
+  P -->|"changes common instructions, skills and Core code"| C
+  P -->|"maintains the host-specific translations"| AD
 ```
 
 Read the figure from Core outward. Core is the collection of how the generative backend works under this philosophy: the common contract, the skills and procedures, and the Core code (hooks, ledger and context gateway). An adapter translates Core for one host and adds no rule of its own. Supporting another host, such as Gemini, means adding one adapter. The far side of an adapter is the host, not the response model: the generative backend, such as Claude or GPT, receives Core's instructions through its host. The context gateway is the one part that stands between a host and the generative backend's API, and it handles the model-side request format.

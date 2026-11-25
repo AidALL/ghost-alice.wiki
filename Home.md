@@ -12,7 +12,7 @@ Ghost-ALICE connects the human user's objective, the work that the human user's 
 
 ## Install and operate
 
-- [Installation and updates](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md)
+- [First installation](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#quick-install) · [Update the installation and local checkout](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#update)
 - [Troubleshooting](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/troubleshooting.md)
 - [Platform entrypoints, including Windows install.cmd](https://github.com/AidALL/ghost-alice/blob/main/docs/policies/installer-platform-compatibility-matrix.md)
 - [Uninstall](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/uninstall.md)
