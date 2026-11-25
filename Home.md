@@ -1,6 +1,6 @@
 [🇺🇸 English](Home) | [🇰🇷 한국어](홈)
 
-Ghost-ALICE connects the human user's objective, the work that the human user's instructions authorize, and original evidence. This wiki explains the design of Core `0.5.1`. Executable instructions, installation and the runtime architecture are maintained with the code in the [source repository](https://github.com/AidALL/ghost-alice).
+Ghost-ALICE connects the human user's objective, the work that the human user's instructions authorize, and original evidence. This wiki explains the design of [Core v0.6.0](https://github.com/AidALL/ghost-alice/releases/tag/v0.6.0). Executable instructions, installation and the runtime architecture are maintained with the code in the [source repository](https://github.com/AidALL/ghost-alice).
 
 ## Read in order
 
@@ -11,6 +11,8 @@ Ghost-ALICE connects the human user's objective, the work that the human user's 
 5. [Addon Authoring](Addon-Authoring): how to package an addon for the Core installer
 
 ## Install and operate
+
+A default installation fetches remote `main`. To install this release exactly, run the installer with `--local-source` in the extracted v0.6.0 archive or a checkout of its tag.
 
 - [First installation](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#quick-install) · [Update the installation and local checkout](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#update)
 - [Troubleshooting](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/troubleshooting.md)
