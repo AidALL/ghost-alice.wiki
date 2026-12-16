@@ -14,7 +14,7 @@ This wiki covers Ghost-ALICE on `main`. It explains how you can correct the cour
 
 ## Install and operate
 
-The default installer fetches `main`. To install v0.6.4 from its archive or tag, [run the installer with `--local-source`](https://github.com/AidALL/ghost-alice/blob/v0.6.4/docs/getting-started/installation.md#install-from-a-repository-folder-or-release-archive).
+To install or update Core from `main`, copy the command for your system from the [installation page](https://aidall.github.io/ghost-alice/#get-started) and paste it into a terminal outside Claude Code and Codex.
 
 - [First installation](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#quick-install) · [Update the installation and local checkout](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#update)
 - [Troubleshooting](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/troubleshooting.md)
