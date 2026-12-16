@@ -27,37 +27,56 @@ flowchart TB
     HX -->|model requests| BX
     U -->|input| HC
     U -->|input| HX
-    C -.->|Stop notice anyone can read| AD
+    HC -.->|Registered observation events| AD
+    HX -.->|Registered observation events| AD
 ```
 
 Core and the adapters are Ghost-ALICE; the hosts and the generative backends are not. Ghost-ALICE therefore cannot guarantee how either one behaves; it instructs and records within the limits they expose. The human user and the add-ons also stand outside. [Design principles: structure boundaries](Design-Principles#structure-boundaries) explains why each boundary sits where it does.
 
 ## Handoffs and Stop
 
-| Handoff | Input and actor's action | Return and next condition |
-| --- | --- | --- |
-| Response model → host → Core code | The response model supplies the current session identity, the current input that Core code recorded, and the work it selected within what the human user's instructions authorize. Core code validates the route bindings. | On success, Core code returns the registration sequence. Looking up that sequence in the same session retrieves the selected criteria’s descriptions and sources as registered. For an older record with missing fields, the reader marks the unavailable values. The [latest-registration lookup](https://github.com/AidALL/ghost-alice/blob/main/session-intent-analyzer/references/ledger-schema.md#core-response-projection) checks whether the most recently selected criteria can be used for the current response. If registration fails, Core code returns the reason. The host runs tool calls that its permission rules allow and returns actual observations. |
-| Response model → host → Core code → response model | The response model identifies the complete draft, claims under review and original sources. Core code returns references to the items to judge and the original sources' locations and digests. | The response model judges each claim against its original sources, then makes a separate whole-response judgment using those judgments, the complete draft and the human user's objective and constraints. |
-| Response model → host → Core code → response model | The response model submits both judgments. Core code validates their bindings and stores them together. | Core code returns the judgments' status and references. The response model submits a supported draft unchanged. When Core code returns an unsupported status or reports a missing prerequisite, the response model chooses the affected correction or reports what remains unresolved. |
-| Host → Core code → host | At Stop, the host adapter passes the answer and the current input that Core code recorded to Core code. Core code compares the answer with its recorded review. | With an unsupported claim, an issue found in the check, an unresolved criterion or remaining work the response model declared: the host shows the progress and that work, then stops. With none of these: Core code returns no Stop notice and the host stops. In either case, when the session first waits for an input whose origin Core code could not confirm, the Stop can carry one intake warning, once per session and cause. |
-
-At Stop, Core code compares and reports, then the host stops. The host has already displayed the answer, so the notice follows it.
+The response model distinguishes the user's instructions from its interpretation. Core stores the input text and links the model's interpretation and work selection to that input. On Claude Code, Core locates the transcript row for a received input separately. Stop does not search the transcript for an answer.
 
 ```mermaid
-flowchart TB
-    T["Host, Claude Code or Codex: the response model finishes an answer and Stop fires"] -->|Host-specific Stop input| AI["Host adapter: convert to the common input"]
-    AI -->|Common input: answer and the current input that Core code recorded| CG{"Core code: is there an unsupported claim, an issue found in the check,<br/>an unresolved criterion or remaining work the response model declared?"}
-    CG -->|Common result: none| AO["Host adapter: no Stop notice; one intake warning can follow<br/>a first wait for an input of unconfirmed origin"]
-    CG -->|Common result: present,<br/>with progress and remaining work the response model declared| AN["Host adapter: convert to a notice"]
-    AO -->|No Stop notice| E["Host: stop and return control to the human user"]
-    AN -->|Notice shown| E
+sequenceDiagram
+    participant U as User
+    participant H as Host
+    participant M as Response model
+    participant C as Core
+    participant R as Authorized reviewer
+    U->>H: Send request and constraints
+    H->>C: Supply the prompt through the input hook
+    H->>M: Deliver the request
+    M->>C: Identify the input and work and submit the follow-up decision
+    M->>H: Check evidence and purpose and submit the answer once
+    H->>U: Display the answer
+    H->>C: Send Stop with the answer text if available
+    opt Host supplies text and Core can write the record
+        C->>C: Store the text under a reply_key with confirmed links only
+    end
+    opt A notice is needed and display is permitted
+        C-->>H: Return a separate notice
+    end
+    opt Review required and reply key available
+        R->>C: Request the reply and records at delivery by reply_key
+        C-->>R: Return the answer text and linked records
+        R->>C: Identify claims and sources for review
+        alt Core cannot confirm the selection at delivery
+            C-->>R: Decline review preparation
+        else Core confirms the selection
+            C-->>R: Return a reference for this review
+            R->>R: Assess each claim and the whole answer
+            R->>C: Submit the reference and judgments
+            C->>C: Check references and record judgments against this reply_key
+        end
+    end
 ```
 
-An explanation creates no new completion proof. Recording, host delivery and business execution are separate results.
+- **Input and selection.** The response model names the input and work and supplies a follow-up decision each time it registers a selection. It lists all known actions for a later call or supplies an empty list if none are needed. Only when no action is known and a specific pending result determines whether any action is needed may the model submit `undecided`. Core then records the selection without a declaration. Core rejects an omitted decision.
+- **Storage and notices.** Core stores the answer the host supplies at Stop under a new `reply_key`. It links the input and work selection only when it can confirm each one. If the text is absent, Core does not retrieve it from a transcript. If the input is uncertain, Core does not substitute another input. Core can notify the host about report format errors, unresolved criteria and declared follow-up. A notice cannot change the answer or start a task.
+- **Review.** The reviewer gives Core the key. A key can retrieve a text-only record, but Core must confirm the selection at delivery to prepare a new review. Judgments belong only to that key. [Verification and evidence](Verification-and-Evidence) explains the basis for each judgment.
 
-A supported answer can accurately describe unfinished work; partial evidence does not establish whole-task completion. A mismatch's location does not prove its cause, and the response model selects investigation or correction only as the human user's objective and required dependencies need. A recording error does not justify replaying unchanged business work.
-
-The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md) owns the runtime diagram, exact interfaces and implementation references. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md#finalization-sequence) defines calls, evidence reuse, recording recovery and delivery. [Design principles](Design-Principles), [verification and evidence](Verification-and-Evidence), and [focus and recovery](Focus-and-Recovery) explain the model's reasoning.
+[Repository architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md) · [Events an addon can observe](Addon-Authoring)
 
 ---
 

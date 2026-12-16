@@ -60,6 +60,8 @@ A wider investigation or a registered work item does not itself execute that wor
 - [Work boundary](https://github.com/AidALL/ghost-alice/blob/main/boundary-contract/SKILL.md)
 - [Repair limits](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/systematic-debugging/SKILL.md#incident-accounting-and-continuation)
 
+[Correcting an interpretation](Design-Principles#comparison-and-feedback) · [Documentation](https://github.com/AidALL/ghost-alice/blob/main/docs/README.md)
+
 ---
 
 [← Verification and Evidence](Verification-and-Evidence) · [Architecture →](Architecture)

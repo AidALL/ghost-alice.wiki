@@ -1,6 +1,8 @@
 [🇺🇸 English](Home) | [🇰🇷 한국어](홈)
 
-Ghost-ALICE connects the human user's objective, the work that the human user's instructions authorize, and original evidence. This wiki explains the design of [Core v0.6.4](https://github.com/AidALL/ghost-alice/releases/tag/v0.6.4). Executable instructions, installation and the runtime architecture are maintained with the code in the [source repository](https://github.com/AidALL/ghost-alice).
+This wiki covers Ghost-ALICE on `main`. It explains how you can correct the course of work and what the response model, host and Core each do.
+
+[Website](https://aidall.github.io/ghost-alice/) · [Documentation](https://github.com/AidALL/ghost-alice/blob/main/docs/README.md) · [Reply delivery and review](Architecture#handoffs-and-stop)
 
 ## Read in order
 
@@ -12,7 +14,7 @@ Ghost-ALICE connects the human user's objective, the work that the human user's 
 
 ## Install and operate
 
-A default installation fetches remote `main`. To install this release exactly, run the installer with `--local-source` in the extracted v0.6.4 archive or a checkout of its tag.
+The default installer fetches `main`. To install v0.6.4 from its archive or tag, [run the installer with `--local-source`](https://github.com/AidALL/ghost-alice/blob/v0.6.4/docs/getting-started/installation.md#install-from-a-repository-folder-or-release-archive).
 
 - [First installation](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#quick-install) · [Update the installation and local checkout](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#update)
 - [Troubleshooting](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/troubleshooting.md)

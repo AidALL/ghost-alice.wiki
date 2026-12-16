@@ -11,22 +11,22 @@ The response model compares a provisional result with a relevant reference to de
 | Comparison | The response model checks whether the reference supports the result's actual meaning and scope and considers contrary evidence. |
 | Decision | The response model identifies what the comparison supports, contradicts, or leaves unresolved and chooses the next action within what the human user's instructions authorize. |
 
-The reference and result are distinct. A matching identifier, hash, schema, or recorded verdict can establish an identity or recording fact; it cannot establish that a source supports a claim's meaning. Core code authenticates the review's bindings. The response model following Core verification instructions remains responsible for the semantic judgment.
+The reference and result are distinct. A matching identifier, hash, schema, or recorded verdict can establish an identity or recording fact; it cannot establish that a source supports a claim's meaning. Core code authenticates the review's bindings. The response model judges meaning before delivery. An authorized reviewer makes an independent judgment when reviewing a submitted reply.
 
 Contrary evidence can show that the response model selected the wrong reference, mapped a source to the wrong target, or misinterpreted a criterion. The response model corrects that selection, mapping, or interpretation and retains the original evidence. It does not alter source content or weaken the human user's constraints to make its result pass. A change to a requirement the human user set requires the human user's decision.
 
-The response model performs two distinct semantic judgments in order.
+The response model makes two judgments in order before submitting its answer.
 
 | Stage | Input | Judgment and output |
 | --- | --- | --- |
 | 1 · Claim evidence judgment | Individual claims and original sources | Judge whether each claim is supported, contradicted or unresolved; retain the individual judgments. |
-| 2 · Whole-response judgment | Stage 1 judgments, the human user's input as written (`user-said: `), the objective and constraints in the response model's `interpreted-as` record, and the complete draft | Judge overall fit, omissions, conflicts and remaining requirements. Correct individual claims do not establish that the complete answer fulfills the human user's objective. |
+| 2 · Whole reply | The user’s stated or approved objective, constraints and acceptance criteria, the claim judgments and the complete answer | The model checks the answer for omissions, conflicts and unresolved requirements. It identifies inferred criteria as assumptions. |
 
 A response model tends to rate its own output favorably, so the whole-response judgment compares the answer with criteria the human user stated or approved, and the response model does not count its own favorable judgment of the answer as evidence. When the response model infers a required criterion, it reports that criterion as an assumption together with the result. When a result that is costly to reverse depends on a whole-result criterion whose only reference is the response model's own reading, the response model uses an independent review for that criterion.
 
-For an answer that requires a recorded review, the response model identifies the draft's claims and original sources and performs both judgments against the exact inputs returned through host tools. Core code stores the per-claim judgments and whole-response judgment together. Source-backed explanations retain both judgments without creating completion criteria, a completion block or a new verification time. A supported answer may accurately describe incomplete work; its unresolved criteria stay unmet.
+If the user or project requires a recorded review of the chat reply, the model identifies the reviewer and declares the follow-up before delivery. The reviewer gives Core the key to retrieve the [submitted answer](Architecture#handoffs-and-stop) and the associated records. The reviewer checks each claim against the evidence, judges the whole answer against the objective and submits both judgments to Core. Core records these judgments against that reply. An accurate report of unfinished work can earn support while the work remains incomplete.
 
-The [source architecture](https://github.com/AidALL/ghost-alice/blob/main/architecture.md#responsibilities-and-flow) names the actors, inputs and returns. The [owning review procedure](https://github.com/AidALL/ghost-alice/blob/main/coding-convention/verification-before-completion/SKILL.md#finalization-sequence) defines executable calls and recording recovery.
+When approval is required before display, the model first checks whether the host can hold the answer and deliver exactly the approved text. If the host cannot, the model withholds that text and explains the limitation. A later review cannot establish prior approval.
 
 ## Verification burden and the three levels
 
