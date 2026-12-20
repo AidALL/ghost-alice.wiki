@@ -14,7 +14,9 @@ This wiki covers Ghost-ALICE on `main`. It explains how you can correct the cour
 
 ## Install and operate
 
-To install or update Core from `main`, copy the command for your system from the [installation page](https://aidall.github.io/ghost-alice/#get-started) and paste it into a terminal outside Claude Code and Codex.
+Save your work and open a separate terminal. To install or update Core from `main`, copy the command for your system from the [installation page](https://aidall.github.io/ghost-alice/#get-started) and paste it into the terminal.
+
+The installer lists the desktop apps it detects. Type `y` and press Enter to request a normal exit. If an app stays open, the installer asks separately before forcing it to quit. You may lose unsaved work. Answer `n` to cancel installation and leave the remaining apps open. [How the installer closes apps](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#close-programs-before-installation)
 
 - [First installation](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#quick-install) · [Update the installation and local checkout](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#update)
 - [Troubleshooting](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/troubleshooting.md)
