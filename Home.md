@@ -14,6 +14,8 @@ This wiki covers Ghost-ALICE on `main`. It explains how you can correct the cour
 
 ## Install and operate
 
+Use the installation command below for Claude Code and Codex. For [Aside and Antigravity](https://github.com/AidALL/ghost-alice/blob/main/docs/reference/project-adapters.md), install an adapter in the project you open in the app. Choose tasks to sync in Aside or enable input and reply recording in Antigravity.
+
 Save your work and open a separate terminal. To install or update Core from `main`, copy the command for your system from the [installation page](https://aidall.github.io/ghost-alice/#get-started) and paste it into the terminal.
 
 The installer lists the desktop apps it detects. Type `y` and press Enter to request a normal exit. If an app stays open, the installer asks separately before forcing it to quit. You may lose unsaved work. Answer `n` to cancel installation and leave the remaining apps open. [How the installer closes apps](https://github.com/AidALL/ghost-alice/blob/main/docs/getting-started/installation.md#close-programs-before-installation)
